@@ -6,5 +6,16 @@
   "display": "standalone",
   "background_color": "#080d1b",
   "theme_color": "#080d1b",
-  "icons": []
+  "icons": [
+    {
+      "src": "/atoma-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/atoma-icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png"
+    }
+  ]
 }

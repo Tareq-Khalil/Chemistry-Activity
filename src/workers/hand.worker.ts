@@ -32,7 +32,7 @@ async function createLandmarker(modelBuffer: ArrayBuffer) {
           return await HandLandmarker.createFromOptions(delegateVision, {
             baseOptions: { modelAssetBuffer: new Uint8Array(modelBuffer), delegate },
             runningMode: 'VIDEO',
-            numHands: 1,
+            numHands: 2,
             minHandDetectionConfidence: .35,
             minHandPresenceConfidence: .3,
             minTrackingConfidence: .3,
@@ -66,9 +66,15 @@ self.onmessage = async (event: MessageEvent<{ type:'init'; modelBuffer:ArrayBuff
     const start = performance.now()
     const result = landmarker.detectForVideo(event.data.bitmap, start)
     event.data.bitmap.close()
-    const landmarks:NormalizedLandmark[] = result.landmarks[0] ?? []
-    if (landmarks.length) {
-      self.postMessage({ type:'landmarks', landmarks, latency:performance.now()-start })
+    const hands = result.landmarks.flatMap((landmarks, index) => {
+      if (landmarks.length <= 8) return []
+      return [{
+        id: result.handedness[index]?.[0]?.categoryName ?? `Hand ${index + 1}`,
+        landmarks: landmarks as NormalizedLandmark[],
+      }]
+    })
+    if (hands.length) {
+      self.postMessage({ type:'landmarks', hands, latency:performance.now()-start })
     } else {
       self.postMessage({ type:'no-hand', latency:performance.now()-start })
     }

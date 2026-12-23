@@ -2,8 +2,9 @@ import { type ReactNode, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useTheme } from 'next-themes'
 import { useTranslation } from 'react-i18next'
-import { Atom, Menu, Moon, Sun, User, X } from 'lucide-react'
+import { Menu, Moon, Sun, User, X } from 'lucide-react'
 import { ScienceGuide } from './ScienceGuide'
+import { MolecularCursorField } from './MolecularCursorField'
 
 export function Layout({ children }: { children: ReactNode }) {
   const { t, i18n } = useTranslation()
@@ -12,30 +13,45 @@ export function Layout({ children }: { children: ReactNode }) {
   const location = useLocation()
 
   const changeLanguage = (lng: string) => {
-    i18n.changeLanguage(lng)
+    void i18n.changeLanguage(lng)
     localStorage.setItem('atoms-language', lng)
   }
 
+  // About is right after Home as requested
   const links = [
     ['/', t('nav.home')],
-    ['/laboratory', t('nav.laboratory')],
-    ['/molecules', 'Molecules'],
     ['/about', t('nav.about')],
-    ['/learn', 'Learn'],
-    ['/contact', 'Contact'],
+    ['/laboratory', t('nav.laboratory')],
+    ['/molecules', t('nav.molecules')],
+    ['/learn', t('nav.learn')],
+    ['/contact', t('nav.contact')],
   ]
 
   return (
     <div className="app-shell">
+      <MolecularCursorField />
       <header className="site-header">
         <Link className="brand" to="/" aria-label="ATOMA home" onClick={() => setOpen(false)}>
-          <span className="brand-mark"><Atom size={22} /></span>
-          <span><strong>ATOMA</strong><small>SCIENCE, AT YOUR FINGERTIPS</small></span>
+          <span className="brand-mark">
+            <img src="/atoma-icon-192.png" alt="" aria-hidden="true" />
+          </span>
+          <span>
+            <strong>ATOMA</strong>
+            <small>{t('brand.tagline')}</small>
+          </span>
         </Link>
         <nav className={open ? 'main-nav is-open' : 'main-nav'} aria-label="Primary navigation">
-          <button className="nav-close" type="button" onClick={() => setOpen(false)} aria-label="Close menu"><X /></button>
+          <button className="nav-close" type="button" onClick={() => setOpen(false)} aria-label={t('common.close')}>
+            <X />
+          </button>
           {links.map(([to, label]) => (
-            <NavLink key={to} to={to} className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'} onClick={() => setOpen(false)}>
+            <NavLink
+              key={to}
+              to={to}
+              end={to === '/'}
+              className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
+              onClick={() => setOpen(false)}
+            >
               {label}
             </NavLink>
           ))}
@@ -48,24 +64,42 @@ export function Layout({ children }: { children: ReactNode }) {
               <option value="ja">JA</option>
             </select>
           </label>
-          <button className="icon-button" type="button" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label="Toggle theme">
+          <button
+            className="icon-button"
+            type="button"
+            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+            aria-label="Toggle theme"
+          >
             {theme === 'dark' ? <Moon size={18} /> : <Sun size={18} />}
           </button>
-          <Link className="icon-button" to="/profile" aria-label="Profile"><User size={18} /></Link>
-          <button className="menu-button" type="button" onClick={() => setOpen(true)} aria-label="Open menu"><Menu /></button>
+          <Link className="icon-button" to="/profile" aria-label={t('nav.profile')}>
+            <User size={18} />
+          </Link>
+          <button className="menu-button" type="button" onClick={() => setOpen(true)} aria-label="Open menu">
+            <Menu />
+          </button>
         </div>
       </header>
-      <main key={location.pathname} className="page-main">{children}</main>
+      <main key={location.pathname} className="page-main page-enter">{children}</main>
       <footer className="site-footer">
-        <div className="footer-brand"><Atom size={18} /><span>ATOMA</span></div>
-        <p>Local camera processing. No frames are uploaded or recorded.</p>
+        <div className="footer-brand">
+          <img src="/atoma-icon-192.png" alt="" aria-hidden="true" />
+          <span>ATOMA</span>
+        </div>
+        <div className="footer-center">
+          <span className="footer-ejust-badge">
+            <i aria-hidden="true" />
+            {t('brand.madeByEjust')}
+          </span>
+          <p>{t('brand.footerNote')}</p>
+        </div>
         <nav aria-label="Footer navigation">
-          <Link to="/about">About</Link>
-          <Link to="/laboratory">Laboratory</Link>
-          <Link to="/molecules">Molecules</Link>
+          <Link to="/about">{t('nav.about')}</Link>
+          <Link to="/laboratory">{t('nav.laboratory')}</Link>
+          <Link to="/molecules">{t('nav.molecules')}</Link>
         </nav>
       </footer>
-      <ScienceGuide/>
+      <ScienceGuide />
     </div>
   )
 }

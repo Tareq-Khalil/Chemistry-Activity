@@ -1,46 +1,109 @@
-// Follow this setup guide to integrate the Deno language server with your editor:
-// https://deno.land/manual/getting_started/setup_your_environment
-// This enables autocomplete, go to definition, etc.
-
-// Setup type definitions for built-in Supabase Runtime APIs
 import "@supabase/functions-js/edge-runtime.d.ts";
 import { withSupabase } from "@supabase/server";
+import {
+  clientFingerprint,
+  isOriginAllowed,
+  isRecord,
+  jsonResponse,
+  preflightResponse,
+  readJson,
+} from "../_shared/http.ts";
 
-console.log("Hello from Functions!");
+function conversationHistory(value: unknown) {
+  if (!Array.isArray(value)) return [];
+  const history = value.flatMap((entry) => {
+    if (!isRecord(entry) ||
+        (entry.role !== "user" && entry.role !== "assistant") ||
+        typeof entry.text !== "string") return [];
+    const text = entry.text.trim().slice(0, 1200);
+    return text ? [{ role: entry.role === "assistant" ? "model" : "user", parts: [{ text }] }] : [];
+  }).slice(-8);
+  while (history[0]?.role !== "user") history.shift();
+  return history;
+}
 
-// This endpoint uses 'publishable' | 'secret' access, apiKey is required.
-// Use publishable for Client-facing, key-validated endpoints
-// Use secret for Server-to-server, internal calls
+function responseText(value: unknown) {
+  if (!isRecord(value) || !Array.isArray(value.candidates)) return "";
+  const candidate = value.candidates[0];
+  if (!isRecord(candidate) || !isRecord(candidate.content) || !Array.isArray(candidate.content.parts)) return "";
+  return candidate.content.parts.flatMap((part) =>
+    isRecord(part) && typeof part.text === "string" ? [part.text] : [],
+  ).join("").trim();
+}
+
 export default {
-  fetch: withSupabase({ auth: ["publishable", "secret"] }, async (req, ctx) => {
-    // Called by another service with a secret key
-    // ctx.supabaseAdmin bypasses RLS — use for privileged operations
-    /*
-    if (ctx.authMode === "secret") {
-      const { user_id } = await req.json();
-      const { data } = await ctx.supabaseAdmin.auth.admin.getUserById(user_id);
+  fetch: withSupabase({ auth: ["publishable", "secret"] }, async (request, context) => {
+    if (request.method === "OPTIONS") return preflightResponse(request);
+    if (!isOriginAllowed(request)) return jsonResponse(request, { error: "Origin is not allowed." }, 403);
+    if (request.method !== "POST") return jsonResponse(request, { error: "Use POST to ask the assistant." }, 405);
 
-      return Response.json({
-        email: data?.user?.email,
-      });
+    const body = await readJson(request, 12000);
+    if (!isRecord(body)) return jsonResponse(request, { error: "The request body must be valid JSON." }, 400);
+    const message = typeof body.message === "string" ? body.message.trim() : "";
+    if (!message || message.length > 1200) {
+      return jsonResponse(request, { error: "Enter a message between 1 and 1200 characters." }, 400);
     }
-    */
 
-    const { name } = await req.json();
-
-    return Response.json({
-      message: `Hello ${name}!`,
+    const apiKey = Deno.env.get("AI_API_KEY");
+    if (!apiKey) return jsonResponse(request, { error: "The AI provider is not configured on the server." }, 503);
+    const fingerprint = await clientFingerprint(request);
+    if (!fingerprint) return jsonResponse(request, { error: "The server could not apply its rate limit." }, 503);
+    const limit = await context.supabaseAdmin.rpc("consume_api_rate_limit", {
+      p_endpoint: "atoma-ai",
+      p_client_hash: fingerprint,
+      p_max_requests: 20,
+      p_window_seconds: 60,
     });
+    if (limit.error) {
+      console.error("AI rate-limit check failed:", limit.error.message);
+      return jsonResponse(request, { error: "The assistant is temporarily unavailable." }, 503);
+    }
+    if (limit.data !== true) return jsonResponse(request, { error: "Too many questions. Please try again shortly." }, 429);
+
+    const model = Deno.env.get("AI_MODEL") || "gemini-4-hydrogen";
+    let providerResponse: Response;
+    try {
+      providerResponse = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": apiKey,
+          },
+          signal: AbortSignal.timeout(15000),
+          body: JSON.stringify({
+            systemInstruction: {
+              parts: [{
+                text: "You are Dazai, the friendly ATOMA science guide. Give concise, accurate, age-appropriate explanations about chemistry, molecules, molecular geometry, and this educational app. Distinguish simplified models from real chemistry. Do not invent facts; state uncertainty plainly.",
+              }],
+            },
+            contents: [
+              ...conversationHistory(body.history),
+              { role: "user", parts: [{ text: message }] },
+            ],
+            generationConfig: { maxOutputTokens: 384, temperature: 0.5 },
+          }),
+        },
+      );
+    } catch (error) {
+      console.error("AI provider request failed:", error);
+      return jsonResponse(request, { error: "The AI provider could not be reached." }, 502);
+    }
+
+    if (!providerResponse.ok) {
+      console.error("AI provider rejected a request:", providerResponse.status);
+      return jsonResponse(request, { error: "The AI provider rejected the request." }, 502);
+    }
+
+    let providerBody: unknown;
+    try {
+      providerBody = await providerResponse.json();
+    } catch {
+      return jsonResponse(request, { error: "The AI provider returned an invalid response." }, 502);
+    }
+    const reply = responseText(providerBody);
+    if (!reply) return jsonResponse(request, { error: "The AI provider returned no answer." }, 502);
+    return jsonResponse(request, { reply });
   }),
 };
-
-/* To invoke locally:
-
-  1. Run `supabase start` (see: https://supabase.com/docs/reference/cli/supabase-start)
-  2. Make an HTTP request:
-
-  curl -i --location --request POST 'http://127.0.0.1:54321/functions/v1/atoma-ai' \
-    --header 'apiKey: sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH' \
-    --data '{"name":"Functions"}'
-
-*/

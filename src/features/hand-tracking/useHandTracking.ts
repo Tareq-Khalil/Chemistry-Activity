@@ -4,6 +4,7 @@ import type { NormalizedLandmark } from '@mediapipe/tasks-vision'
 export interface HandPoint { x:number; y:number }
 
 export interface HandFrame {
+  id: string
   tip: HandPoint
   pinch: number
   visible: boolean
@@ -26,7 +27,7 @@ export function useHandTracking() {
   const busyRef = useRef(false)
   const engineReadyRef = useRef(false)
   const [status,setStatus] = useState<'idle'|'starting'|'searching'|'tracking'|'denied'|'error'>('idle')
-  const [hand,setHand] = useState<HandFrame|null>(null)
+  const [hands,setHands] = useState<HandFrame[]>([])
   const [latency,setLatency] = useState(0)
   const [modelStatus,setModelStatus] = useState<'idle'|'downloading'|'cached'|'ready'|'error'>('idle')
   const [error,setError] = useState<{code:TrackingErrorCode;message:string}|null>(null)
@@ -50,6 +51,7 @@ export function useHandTracking() {
     workerRef.current = null
     engineReadyRef.current = false
     busyRef.current = false
+    setHands([])
     if (videoRef.current) videoRef.current.srcObject = null
     stoppedRef.current = false
     setError(null)
@@ -94,6 +96,7 @@ export function useHandTracking() {
         if (event.data.type === 'error') {
           engineReadyRef.current = false
           busyRef.current = false
+          setHands([])
           if (animationRef.current !== null) cancelAnimationFrame(animationRef.current)
           animationRef.current = null
           const next = {code:'engine-init' as const,message:event.data.message || 'The hand-tracking engine could not initialize.'}
@@ -104,7 +107,7 @@ export function useHandTracking() {
           busyRef.current = false
           setLatency(event.data.latency)
           setStatus('searching')
-          setHand(null)
+          setHands([])
         }
         if (event.data.type === 'latency') {
           busyRef.current = false
@@ -113,26 +116,29 @@ export function useHandTracking() {
         if (event.data.type === 'landmarks') {
           busyRef.current = false
           setLatency(event.data.latency)
-          const landmarks:NormalizedLandmark[] = event.data.landmarks
-          if (landmarks.length > 8) {
-            const thumb=landmarks[4]
-            const index=landmarks[8]
-            setStatus('tracking')
-            setHand({
-              tip:{x:1-index.x,y:index.y},
-              pinch:Math.hypot(thumb.x-index.x,thumb.y-index.y),
-              visible:true,
-              landmarks,
-            })
-          } else {
-            setStatus('searching')
-            setHand(null)
-          }
+          const nextHands: HandFrame[] = event.data.hands.flatMap(
+            (hand: { id: string; landmarks: NormalizedLandmark[] }) => {
+              const { landmarks } = hand
+              if (landmarks.length <= 8) return []
+              const thumb = landmarks[4]
+              const index = landmarks[8]
+              return [{
+                id: hand.id,
+                tip: { x: 1 - index.x, y: index.y },
+                pinch: Math.hypot(thumb.x - index.x, thumb.y - index.y),
+                visible: true,
+                landmarks,
+              }]
+            },
+          )
+          setStatus(nextHands.length ? 'tracking' : 'searching')
+          setHands(nextHands)
         }
       }
       worker.onerror = (event) => {
         engineReadyRef.current = false
         busyRef.current = false
+        setHands([])
         if (animationRef.current !== null) cancelAnimationFrame(animationRef.current)
         animationRef.current = null
         setError({code:'engine-init',message:event.message || 'The hand-tracking worker stopped unexpectedly.'})
@@ -201,11 +207,11 @@ export function useHandTracking() {
     if (videoRef.current) videoRef.current.srcObject = null
     workerRef.current?.terminate()
     workerRef.current = null
-    setHand(null)
+    setHands([])
     setStatus('idle')
   }, [])
 
-  return { videoRef, status, hand, latency, modelStatus, error, start, stop }
+  return { videoRef, status, hands, latency, modelStatus, error, start, stop }
 }
 
 async function loadModel(url:string) {
