@@ -2029,3 +2029,14 @@ a{text-decoration:none}
     animation: none !important;
   }
 }
+
+/* Footer signature: two names joined by a bond */
+.site-footer .footer-signature{justify-self:center;margin:0;display:grid;justify-items:center;gap:8px;text-align:center}
+.footer-signature-lead{display:flex;align-items:center;gap:8px;font-size:13px}
+.footer-signature-lead svg{color:#e8637a;animation:heartbeat 2.4s ease-in-out infinite}
+.footer-signature strong{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:clamp(18px,2vw,24px);color:var(--text)}
+.footer-signature strong::before,.footer-signature strong::after{content:"";width:34px;height:8px;background:radial-gradient(circle,var(--accent) 3px,transparent 4px) left/8px 8px no-repeat,linear-gradient(var(--line),var(--line)) center/100% 2px no-repeat}
+.footer-signature strong::after{transform:scaleX(-1)}
+@keyframes heartbeat{0%,30%,100%{transform:scale(1)}10%{transform:scale(1.3)}20%{transform:scale(1.05)}}
+@media (prefers-reduced-motion:reduce){.footer-signature-lead svg{animation:none}}
+.molecular-cursor-field,.molecular-cursor-field.is-active{opacity:.8}

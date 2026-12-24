@@ -27,7 +27,7 @@ function responseText(value: unknown) {
   const candidate = value.candidates[0];
   if (!isRecord(candidate) || !isRecord(candidate.content) || !Array.isArray(candidate.content.parts)) return "";
   return candidate.content.parts.flatMap((part) =>
-    isRecord(part) && typeof part.text === "string" ? [part.text] : [],
+    isRecord(part) && part.thought !== true && typeof part.text === "string" ? [part.text] : [],
   ).join("").trim();
 }
 
@@ -82,7 +82,7 @@ export default {
               ...conversationHistory(body.history),
               { role: "user", parts: [{ text: message }] },
             ],
-            generationConfig: { maxOutputTokens: 384, temperature: 0.5 },
+            generationConfig: { maxOutputTokens: 1024, temperature: 0.5 },
           }),
         },
       );
@@ -92,7 +92,7 @@ export default {
     }
 
     if (!providerResponse.ok) {
-      console.error("AI provider rejected a request:", providerResponse.status);
+      console.error("AI provider rejected a request:", providerResponse.status, await providerResponse.text());
       return jsonResponse(request, { error: "The AI provider rejected the request." }, 502);
     }
 

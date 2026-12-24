@@ -36,6 +36,13 @@ export default function ContactPage() {
         setStatus('error')
         return
       }
+      // A 2xx alone is not proof of delivery: a wrong or placeholder function also returns 200.
+      const data = await response.json().catch(() => null) as { sent?: unknown } | null
+      if (data?.sent !== true) {
+        setErrorMessage('Not sent: the deployed atoma-contact function did not confirm delivery. Redeploy it.')
+        setStatus('error')
+        return
+      }
       setStatus('sent')
       formElement.reset()
     } catch (error) {

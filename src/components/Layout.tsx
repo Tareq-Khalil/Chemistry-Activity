@@ -2,7 +2,7 @@ import { type ReactNode, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useTheme } from 'next-themes'
 import { useTranslation } from 'react-i18next'
-import { Menu, Moon, Sun, User, X } from 'lucide-react'
+import { Heart, Menu, Moon, Sun, User, X } from 'lucide-react'
 import { ScienceGuide } from './ScienceGuide'
 import { MolecularCursorField } from './MolecularCursorField'
 
@@ -86,13 +86,13 @@ export function Layout({ children }: { children: ReactNode }) {
           <img src="/atoma-icon-192.png" alt="" aria-hidden="true" />
           <span>ATOMA</span>
         </div>
-        <div className="footer-center">
-          <span className="footer-ejust-badge">
-            <i aria-hidden="true" />
-            {t('brand.madeByEjust')}
+        <p className="footer-signature">
+          <span className="footer-signature-lead">
+            {t('brand.madeWithLove')}
+            <Heart size={14} fill="currentColor" aria-hidden="true" />
           </span>
-          <p>{t('brand.footerNote')}</p>
-        </div>
+          <strong>{t('brand.ejustStudents')}</strong>
+        </p>
         <nav aria-label="Footer navigation">
           <Link to="/about">{t('nav.about')}</Link>
           <Link to="/laboratory">{t('nav.laboratory')}</Link>

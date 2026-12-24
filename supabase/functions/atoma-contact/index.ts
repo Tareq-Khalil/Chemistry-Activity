@@ -79,7 +79,7 @@ export default {
     }
 
     if (!response.ok) {
-      console.error("Contact email provider rejected a message:", response.status);
+      console.error("Contact email provider rejected a message:", response.status, await response.text());
       return jsonResponse(request, { error: "The email provider rejected the message." }, 502);
     }
     return jsonResponse(request, { sent: true });

@@ -18,8 +18,8 @@ void i18n.use(initReactI18next).init({
         },
         brand: {
           tagline: 'SCIENCE, AT YOUR FINGERTIPS',
-          footerNote: 'Made with love by EJUST students',
-          madeByEjust: 'Crafted by EJUST students',
+          madeWithLove: 'Made with love by',
+          ejustStudents: 'EJUST students',
         },
         chem: {
           unlocked: 'Element Unlocked',
@@ -217,8 +217,8 @@ void i18n.use(initReactI18next).init({
         },
         brand: {
           tagline: 'العلم بين يديك',
-          footerNote: 'صُنع بحب من طلاب الجامعة المصرية اليابانية (EJUST)',
-          madeByEjust: 'صُمّم بأيدي طلاب الجامعة المصرية اليابانية (EJUST)',
+          madeWithLove: 'صُنع بحب من',
+          ejustStudents: 'طلاب الجامعة المصرية اليابانية',
         },
         chem: {
           unlocked: 'تم فتح البطاقة العلمية',
@@ -416,8 +416,8 @@ void i18n.use(initReactI18next).init({
         },
         brand: {
           tagline: '指先に、分子科学を。',
-          footerNote: 'EJUSTの学生が愛を込めて制作',
-          madeByEjust: 'EJUSTの学生によって制作',
+          madeWithLove: '愛を込めて制作',
+          ejustStudents: 'EJUSTの学生',
         },
         chem: {
           unlocked: '詳細データ解放済み',
