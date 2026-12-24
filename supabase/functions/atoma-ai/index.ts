@@ -18,7 +18,7 @@ function conversationHistory(value: unknown) {
     const text = entry.text.trim().slice(0, 1200);
     return text ? [{ role: entry.role === "assistant" ? "model" : "user", parts: [{ text }] }] : [];
   }).slice(-8);
-  while (history[0]?.role !== "user") history.shift();
+  while (history.length > 0 && history[0].role !== "user") history.shift();
   return history;
 }
 
