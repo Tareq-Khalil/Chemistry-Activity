@@ -2072,3 +2072,21 @@ a{text-decoration:none}
 @keyframes dzWiggle{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
 @keyframes dzDot{30%{transform:translateY(-6px)}}
 @media (prefers-reduced-motion:reduce){.dz-launcher:hover img,.dz-face.is-thinking,.dz-typing i{animation:none}}
+
+/* Full-body Dazai */
+.dz-launcher{flex-direction:column;gap:0;padding:0;border:0;background:none;box-shadow:none}
+.dz-launcher img{width:125px;height:180px;border-radius:0;object-fit:cover;filter:drop-shadow(0 0 3px #fff9) drop-shadow(0 10px 14px #0008);animation:dzFloat 3.5s ease-in-out infinite}
+.dz-launcher span{position:relative;padding:8px 16px;border:1px solid var(--accent);border-radius:999px;background:var(--panel)}
+.dz-launcher:hover img{animation:dzWiggle .5s}
+.dz-panel{height:min(660px,calc(100dvh - 90px))}
+.dz-head{padding:8px 12px 0 6px;gap:6px}
+.dz-head .dz-face{width:135px;height:210px;border:0;border-radius:0;object-fit:cover;filter:drop-shadow(0 0 4px #fffb) drop-shadow(0 8px 10px #0007);animation:dzFloat 3.5s ease-in-out infinite}
+.dz-head .dz-face.is-thinking{animation:dzWiggle 1s ease-in-out infinite}
+.dz-head strong{font-size:23px}
+.dz-head button{align-self:start;width:30px}
+@keyframes dzFloat{50%{transform:translateY(-7px)}}
+@media (max-width:600px),(max-height:700px){
+  .dz-head .dz-face{width:90px;height:140px}
+  .dz-launcher img{width:88px;height:128px}
+}
+@media (prefers-reduced-motion:reduce){.dz-launcher img,.dz-head .dz-face,.dz-head .dz-face.is-thinking{animation:none}}
