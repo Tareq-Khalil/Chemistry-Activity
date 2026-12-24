@@ -1,10 +1,17 @@
 import { FormEvent, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Minus, Send, Sparkles, X } from 'lucide-react'
+import { Send, Trash2, X } from 'lucide-react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { readFunctionError, resolveFunctionEndpoint, supabaseFunctionHeaders } from '../lib/supabaseFunctions'
 
 type Expression = 'idle' | 'thinking' | 'talking' | 'excited' | 'celebrating' | 'error'
+
+// Shows Dazai's *stage directions* in italics instead of raw asterisks.
+function withActions(text: string) {
+  return text.replace(/\*\*/g, '').split(/(\*[^*\n]+\*)/g).map((part, index) =>
+    part.length > 2 && part.startsWith('*') && part.endsWith('*') ? <em key={index}>{part.slice(1, -1)}</em> : part,
+  )
+}
 
 export function ScienceGuide({ state = 'idle', forcedMessage }: { state?: Expression; forcedMessage?: string }) {
   const { t, i18n } = useTranslation()
@@ -84,90 +91,49 @@ export function ScienceGuide({ state = 'idle', forcedMessage }: { state?: Expres
   return (
     <AnimatePresence mode="wait">
       {!open ? (
-        <motion.button
-          key="launcher"
-          type="button"
-          className="guide-launcher"
-          onClick={() => setOpen(true)}
-          aria-label={t('guide.ask')}
-          initial={{ opacity: 0, scale: 0.85, y: 12 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.85, y: 12 }}
-          whileHover={{ scale: 1.05, y: -2 }}
-          whileTap={{ scale: 0.96 }}
-          transition={{ type: 'spring', stiffness: 360, damping: 24 }}
-        >
-          <span className="guide-launcher-avatar">
-            <img src="/Dazai-san.png" alt="Dazai-san" />
-          </span>
-          <span className="guide-launcher-label">
-            <Sparkles size={12} /> {t('guide.ask')}
-          </span>
+        <motion.button key="launcher" type="button" className="dz-launcher" onClick={() => setOpen(true)}
+          aria-label={t('guide.ask')} initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.8 }}>
+          <img src="/Dazai-san.png" alt="" />
+          <span>{t('guide.ask')}</span>
         </motion.button>
       ) : (
-        <motion.aside
-          key="panel"
-          className={`science-guide expression-${expression}`}
-          aria-live="polite"
-          initial={{ opacity: 0, y: 24, scale: 0.94 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 20, scale: 0.94 }}
-          transition={{ type: 'spring', stiffness: 320, damping: 26 }}
-        >
-          <header className="guide-banner">
-            <div className="guide-avatar">
-              <img src="/Dazai-san.png" alt="Dazai-san science guide" />
-            </div>
-            <div className="guide-banner-meta">
-              <span className="guide-badge"><Sparkles size={11} /> {t('guide.badge')}</span>
+        <motion.aside key="panel" className={`dz-panel expression-${expression}`} aria-label="Dazai-san"
+          initial={{ opacity: 0, y: 30, scale: 0.92 }} animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 30, scale: 0.92 }} transition={{ type: 'spring', stiffness: 300, damping: 26 }}>
+          <header className="dz-head">
+            <img className={loading ? 'dz-face is-thinking' : 'dz-face'} src="/Dazai-san.png" alt="" />
+            <div>
               <strong>Dazai-san</strong>
-              <small>{t('guide.subtitle')}</small>
+              <small>{loading ? t('guide.thinking') : t('guide.subtitle')}</small>
             </div>
-            <div className="guide-banner-actions">
-              <button type="button" className="guide-control" onClick={clearChat}>{t('guide.clear')}</button>
-              <button type="button" className="guide-control icon" onClick={() => setOpen(false)} aria-label={t('common.close')}>
-                <Minus size={15} />
-              </button>
-              <button type="button" className="guide-control icon" onClick={() => setOpen(false)} aria-label={t('common.close')}>
-                <X size={15} />
-              </button>
-            </div>
+            <button type="button" onClick={clearChat} aria-label={t('guide.clear')} title={t('guide.clear')}><Trash2 size={16} /></button>
+            <button type="button" onClick={() => setOpen(false)} aria-label={t('common.close')}><X size={18} /></button>
           </header>
 
-          <div className="guide-message">
-            {forcedMessage && <p className="forced-message">{forcedMessage}</p>}
-            <div className="guide-conversation" ref={scrollRef}>
-              {messages.map((message, index) => (
-                <motion.p
-                  key={index}
-                  className={message.role}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.22 }}
-                >
-                  {message.text}
-                </motion.p>
-              ))}
-              {loading && <p className="assistant loading">{t('guide.thinking')}</p>}
-            </div>
-            <div className="guide-prompts">
+          <div className="dz-log" ref={scrollRef} aria-live="polite">
+            {forcedMessage && <p className="dz-bubble assistant">{forcedMessage}</p>}
+            {messages.map((message, index) => (
+              <motion.p key={index} dir="auto" className={`dz-bubble ${message.role}`}
+                initial={{ opacity: 0, y: 10, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }}>
+                {message.role === 'assistant' ? withActions(message.text) : message.text}
+              </motion.p>
+            ))}
+            {loading && <p className="dz-bubble assistant dz-typing" aria-label={t('guide.thinking')}><i /><i /><i /></p>}
+          </div>
+
+          {messages.length === 1 && (
+            <div className="dz-prompts">
               {[t('guide.p1'), t('guide.p2'), t('guide.p3')].map((prompt) => (
                 <button type="button" key={prompt} onClick={() => setInput(prompt)}>{prompt}</button>
               ))}
             </div>
-            <form className="guide-compose" onSubmit={send}>
-              <input
-                value={input}
-                onChange={(event) => setInput(event.target.value)}
-                aria-label={t('guide.ask')}
-                placeholder={t('guide.placeholder')}
-                maxLength={1200}
-              />
-              <button type="submit" disabled={loading || !input.trim()} aria-label="Send message">
-                <Send size={16} />
-              </button>
-            </form>
-          </div>
+          )}
+          <form className="dz-compose" onSubmit={send}>
+            <input dir="auto" value={input} onChange={(event) => setInput(event.target.value)} autoFocus
+              aria-label={t('guide.ask')} placeholder={t('guide.placeholder')} maxLength={1200} />
+            <button type="submit" disabled={loading || !input.trim()} aria-label="Send message"><Send size={16} /></button>
+          </form>
         </motion.aside>
       )}
     </AnimatePresence>
