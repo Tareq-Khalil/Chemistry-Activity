@@ -18,7 +18,7 @@ void i18n.use(initReactI18next).init({
         },
         brand: {
           tagline: 'SCIENCE, AT YOUR FINGERTIPS',
-          footerNote: 'Local camera processing. No frames are uploaded or recorded.',
+          footerNote: 'Made with love by EJUST students',
           madeByEjust: 'Crafted by EJUST students',
         },
         chem: {
@@ -217,7 +217,7 @@ void i18n.use(initReactI18next).init({
         },
         brand: {
           tagline: 'العلم بين يديك',
-          footerNote: 'تتم معالجة الكاميرا محليًا بالكامل. لا يتم رفع أو تسجيل أي صور.',
+          footerNote: 'صُنع بحب من طلاب الجامعة المصرية اليابانية (EJUST)',
           madeByEjust: 'صُمّم بأيدي طلاب الجامعة المصرية اليابانية (EJUST)',
         },
         chem: {
@@ -416,7 +416,7 @@ void i18n.use(initReactI18next).init({
         },
         brand: {
           tagline: '指先に、分子科学を。',
-          footerNote: 'カメラ映像は端末内でのみ処理されます。送信・録画は一切されません。',
+          footerNote: 'EJUSTの学生が愛を込めて制作',
           madeByEjust: 'EJUSTの学生によって制作',
         },
         chem: {

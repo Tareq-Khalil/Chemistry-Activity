@@ -55,11 +55,17 @@ export function ScienceGuide({ state = 'idle', forcedMessage }: { state?: Expres
         headers: supabaseFunctionHeaders(),
         body: JSON.stringify({ message: text, page: window.location.pathname, history: messages.slice(-8) }),
       })
-      if (!response.ok) throw new Error(await readFunctionError(response))
+      const contentType = response.headers.get('content-type') || ''
+      if (!response.ok || !contentType.includes('application/json')) {
+        const detail = !response.ok
+          ? await readFunctionError(response)
+          : `Expected JSON, received ${contentType || 'no content-type'}.`
+        throw new Error(`The assistant responded with status ${response.status}: ${detail}`)
+      }
       const data: unknown = await response.json()
       const reply = typeof data === 'object' && data !== null && 'reply' in data && typeof data.reply === 'string'
         ? data.reply
-        : 'The assistant returned an unexpected response.'
+        : `The assistant returned an unexpected response (no reply field). Body: ${JSON.stringify(data).slice(0, 200)}`
       setMessages((current) => [...current, { role: 'assistant', text: reply }])
     } catch (error) {
       setMessages((current) => [
