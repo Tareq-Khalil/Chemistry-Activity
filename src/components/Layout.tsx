@@ -5,12 +5,20 @@ import { useTranslation } from 'react-i18next'
 import { Heart, Menu, Moon, Sun, User, X } from 'lucide-react'
 import { ScienceGuide } from './ScienceGuide'
 import { MolecularCursorField } from './MolecularCursorField'
+import { useAccountStore } from '../store/useAccountStore'
+
+function userInitials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean)
+  if (parts.length >= 2) return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase()
+  return (parts[0]?.slice(0, 2) ?? 'HX').toUpperCase()
+}
 
 export function Layout({ children }: { children: ReactNode }) {
   const { t, i18n } = useTranslation()
   const { theme, setTheme } = useTheme()
   const [open, setOpen] = useState(false)
   const location = useLocation()
+  const currentUser = useAccountStore((state) => state.currentUser)
 
   const changeLanguage = (lng: string) => {
     void i18n.changeLanguage(lng)
@@ -31,12 +39,12 @@ export function Layout({ children }: { children: ReactNode }) {
     <div className="app-shell">
       <MolecularCursorField />
       <header className="site-header">
-        <Link className="brand" to="/" aria-label="ATOMA home" onClick={() => setOpen(false)}>
+        <Link className="brand" to="/" aria-label="Hanno X home" onClick={() => setOpen(false)}>
           <span className="brand-mark">
             <img src="/atoma-icon-192.png" alt="" aria-hidden="true" />
           </span>
           <span>
-            <strong>ATOMA</strong>
+            <strong>Hanno X</strong>
             <small>{t('brand.tagline')}</small>
           </span>
         </Link>
@@ -72,8 +80,12 @@ export function Layout({ children }: { children: ReactNode }) {
           >
             {theme === 'dark' ? <Moon size={18} /> : <Sun size={18} />}
           </button>
-          <Link className="icon-button" to="/profile" aria-label={t('nav.profile')}>
-            <User size={18} />
+          <Link className="icon-button header-profile-btn" to="/profile" aria-label={t('nav.profile')} title={currentUser ? currentUser.name : t('nav.profile')}>
+            {currentUser ? (
+              <span className="header-user-initials">{userInitials(currentUser.name)}</span>
+            ) : (
+              <User size={18} />
+            )}
           </Link>
           <button className="menu-button" type="button" onClick={() => setOpen(true)} aria-label="Open menu">
             <Menu />
@@ -84,7 +96,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <footer className="site-footer">
         <div className="footer-brand">
           <img src="/atoma-icon-192.png" alt="" aria-hidden="true" />
-          <span>ATOMA</span>
+          <span>Hanno X</span>
         </div>
         <p className="footer-signature">
           <span className="footer-signature-lead">

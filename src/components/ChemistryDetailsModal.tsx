@@ -1,10 +1,13 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Atom, Compass, Droplets, Flame, Layers, Scale, ShieldCheck, X } from 'lucide-react'
+import { Atom, Check, Compass, Copy, Droplets, Flame, Layers, Scale, ShieldCheck, X } from 'lucide-react'
+import { toast } from 'sonner'
 import type { ExperimentDefinition } from '../data/experiments'
 import { chemistryDetails } from '../data/chemistryDetails'
+import { parseFormula } from '../lib/chemistryUtils'
 
 interface Props {
   experiment: ExperimentDefinition | null
@@ -28,7 +31,24 @@ export function ChemistryDetailsModal({ experiment, onClose }: Props) {
     }
   }, [experiment, onClose])
 
+  const [copied, setCopied] = useState(false)
   const detail = experiment ? chemistryDetails[experiment.id] : null
+  const parsed = detail ? parseFormula(detail.formula) : null
+
+  function copyDossier() {
+    if (!experiment || !detail) return
+    const text = [
+      `${experiment.title[lang]} (${detail.formula})`,
+      `Geometry: ${detail.geometry} | Hybridization: ${detail.hybridization}`,
+      `Bond angle: ${detail.bondAngle} | Polarity: ${detail.polarity}`,
+      `Molar mass: ${detail.molarMass} | Boiling point: ${detail.boilingPoint}`,
+      `Bonds: ${detail.sigmaPi} | Length: ${detail.bondLength}`,
+    ].join('\n')
+    void navigator.clipboard?.writeText(text)
+    setCopied(true)
+    toast.success('Chemistry dossier copied')
+    setTimeout(() => setCopied(false), 1600)
+  }
 
   const modal = (
     <AnimatePresence>
@@ -116,7 +136,34 @@ export function ChemistryDetailsModal({ experiment, onClose }: Props) {
               </div>
             </div>
 
+            {parsed?.valid && parsed.breakdown.length > 0 && (
+              <div className="mass-breakdown-box">
+                <span>Elemental mass breakdown</span>
+                <div className="mass-bar">
+                  {parsed.breakdown.map((b) => (
+                    <i key={b.symbol} style={{ width: `${b.percent}%`, background: b.color }} />
+                  ))}
+                </div>
+                <div className="mass-legend">
+                  {parsed.breakdown.map((b) => (
+                    <small key={b.symbol}>
+                      <i style={{ background: b.color }} /> {b.symbol} {b.percent.toFixed(1)}%
+                    </small>
+                  ))}
+                </div>
+              </div>
+            )}
+
             <p className="chem-dossier-summary">{detail.summary[lang]}</p>
+
+            <div className="chem-dossier-actions">
+              <button type="button" className="button secondary small" onClick={copyDossier}>
+                {copied ? <Check size={14} /> : <Copy size={14} />} Copy dossier
+              </button>
+              <Link className="button primary small" to="/molecules" onClick={onClose}>
+                Open in Molecules library
+              </Link>
+            </div>
           </motion.section>
         </motion.div>
       )}

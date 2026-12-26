@@ -1,5 +1,7 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Calculator } from 'lucide-react'
+import { parseFormula } from '../lib/chemistryUtils'
 
 type Lang = 'en' | 'ar' | 'ja'
 
@@ -74,6 +76,8 @@ export default function ExplorerPage() {
   const rawLang = i18n.resolvedLanguage || 'en'
   const lang: Lang = rawLang === 'ar' || rawLang === 'ja' ? rawLang : 'en'
   const [activeId, setActiveId] = useState(topics[0].id)
+  const [calcFormula, setCalcFormula] = useState('C6H12O6')
+  const calc = useMemo(() => parseFormula(calcFormula), [calcFormula])
   const active = topics.find((item) => item.id === activeId) ?? topics[0]
 
   return (
@@ -110,6 +114,54 @@ export default function ExplorerPage() {
           </div>
         </article>
       </div>
+
+      {/* Companion Utility: Live Formula & Molar Mass Calculator */}
+      <section className="formula-calc-section" aria-label="Molar mass calculator">
+        <div className="formula-calc-head">
+          <div>
+            <p className="detail-label"><Calculator size={13} /> CHEMISTRY COMPANION TOOL</p>
+            <h2>Molar Mass & Composition Calculator</h2>
+            <p>Type any formula — including parentheses like <code>Ca(OH)2</code> or <code>Al2(SO4)3</code> — for instant mass breakdown and polarity estimate.</p>
+          </div>
+          <div className="formula-calc-presets">
+            {['H2O', 'H2SO4', 'Ca(OH)2', 'C6H12O6', 'NH4NO3'].map((preset) => (
+              <button type="button" key={preset} onClick={() => setCalcFormula(preset)}>{preset}</button>
+            ))}
+          </div>
+        </div>
+        <input
+          className="formula-calc-input"
+          value={calcFormula}
+          onChange={(e) => setCalcFormula(e.target.value)}
+          placeholder="e.g. C2H5OH, Mg(NO3)2, NaCl"
+          aria-label="Chemical formula"
+        />
+        {calc.valid ? (
+          <div className="formula-calc-results">
+            <div className="calc-metric-grid">
+              <div><span>Formula</span><strong>{calc.formatted}</strong></div>
+              <div><span>Molar Mass</span><strong>{calc.molarMass.toFixed(3)} g/mol</strong></div>
+              <div><span>Total Atoms</span><strong>{calc.totalAtoms}</strong></div>
+              <div><span>Bond Character</span><strong>{calc.estimatedPolarity}</strong></div>
+            </div>
+            <div className="mass-bar">
+              {calc.breakdown.map((b) => (
+                <i key={b.symbol} style={{ width: `${b.percent}%`, background: b.color }} />
+              ))}
+            </div>
+            <div className="mass-legend">
+              {calc.breakdown.map((b) => (
+                <small key={b.symbol}>
+                  <i style={{ background: b.color }} />
+                  {b.name} ({b.symbol}×{b.count}) · {b.mass.toFixed(2)} g/mol · {b.percent.toFixed(1)}%
+                </small>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <p className="formula-calc-error">{calc.error}</p>
+        )}
+      </section>
     </div>
   )
 }

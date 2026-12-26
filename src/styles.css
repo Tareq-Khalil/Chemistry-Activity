@@ -2090,3 +2090,952 @@ a{text-decoration:none}
   .dz-launcher img{width:88px;height:128px}
 }
 @media (prefers-reduced-motion:reduce){.dz-launcher img,.dz-head .dz-face,.dz-head .dz-face.is-thinking{animation:none}}
+
+/* =====================================================================
+   Hanno X Companion Upgrades: Accounts, Custom Compounds, Upgraded Info,
+   Calculator & Professional About Page
+   ===================================================================== */
+
+.header-profile-btn { position: relative; }
+.header-user-initials {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--primary);
+}
+
+/* Molecules page header & toolbar upgrades */
+.molecules-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+}
+.molecules-header-row > div p:last-child {
+  max-width: 620px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 0;
+}
+.add-compound-btn { white-space: nowrap; }
+
+.molecule-card { position: relative; }
+.molecule-card.is-custom {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+}
+.card-bookmark-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 4;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--panel) 88%, transparent);
+  color: var(--muted);
+  transition: color 0.18s, border-color 0.18s, background 0.18s;
+}
+.card-bookmark-btn:hover,
+.card-bookmark-btn.active {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--panel));
+}
+.card-meta-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.card-meta-line p { margin: 0; }
+.mini-custom-badge,
+.inline-custom-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+}
+.mini-note-badge {
+  display: inline-flex;
+  align-items: center;
+  color: var(--primary);
+}
+.empty-collection-card {
+  max-width: 1280px;
+  margin: 28px auto;
+  padding: 48px 28px;
+  text-align: center;
+  border: 1px dashed var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  color: var(--muted);
+}
+.empty-collection-card p { max-width: 520px; margin: 0 auto 20px; line-height: 1.6; }
+
+/* Viewer toolbar real interactive buttons */
+.viewer-toolbar div button {
+  height: 28px;
+  min-width: 28px;
+  padding: 0 7px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--bg) 75%, transparent);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+.viewer-toolbar div button:hover,
+.viewer-toolbar div button.is-on {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+/* Upgraded Molecule Viewer modal info */
+.molecule-modal.upgraded {
+  max-height: min(92vh, 820px);
+}
+.molecule-modal.upgraded .molecule-viewer-info {
+  overflow-y: auto;
+  max-height: min(90vh, 800px);
+}
+.viewer-info-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.viewer-info-top .detail-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+.viewer-quick-actions {
+  display: flex;
+  gap: 6px;
+}
+.mini-icon-btn {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--muted);
+}
+.mini-icon-btn:hover,
+.mini-icon-btn.active {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.viewer-desc {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.mass-breakdown-box {
+  margin: 14px 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.mass-breakdown-box > span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.mass-bar {
+  display: flex;
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--raised);
+  margin-bottom: 10px;
+}
+.mass-bar i { display: block; height: 100%; }
+.mass-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+.mass-legend small {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.mass-legend small i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.viewer-note-editor {
+  margin: 14px 0;
+}
+.viewer-note-editor span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.viewer-note-editor textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  resize: vertical;
+}
+.viewer-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.button.small {
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: 12px;
+  gap: 7px;
+  border-radius: 8px;
+}
+.button.danger-ghost {
+  background: transparent;
+  border-color: color-mix(in srgb, #ef6a5b 45%, var(--line));
+  color: #ef6a5b;
+}
+.button.danger-ghost:hover {
+  background: color-mix(in srgb, #ef6a5b 14%, transparent);
+}
+.chem-dossier-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+/* Custom Compound Creator Modal */
+.custom-compound-modal {
+  position: relative;
+  width: min(1120px, 94vw);
+  max-height: 90vh;
+  display: grid;
+  grid-template-columns: minmax(320px, 1fr) minmax(360px, 1.15fr);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.45);
+}
+.custom-modal-viewer {
+  position: relative;
+  min-height: 440px;
+  background: radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--primary) 14%, var(--surface)), var(--bg));
+  border-right: 1px solid var(--line);
+}
+.custom-viewer-stats {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.custom-viewer-stats span {
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: color-mix(in srgb, var(--panel) 86%, transparent);
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+.custom-modal-form {
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  padding: 24px 26px 18px;
+}
+.custom-modal-head h2 { margin: 4px 0 14px; font-size: 24px; letter-spacing: -0.02em; }
+.custom-tab-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.custom-tab-bar button {
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+.custom-tab-bar button.active {
+  color: var(--primary);
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 12%, var(--panel));
+}
+.custom-form-scroll {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-right: 4px;
+}
+.custom-form-scroll label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.custom-form-scroll label > span {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.custom-form-scroll input,
+.custom-form-scroll select,
+.custom-form-scroll textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+}
+.custom-field-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.custom-field-grid.three {
+  grid-template-columns: repeat(3, 1fr);
+}
+.formula-live-box {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.formula-live-box.valid {
+  border-color: color-mix(in srgb, var(--ok) 50%, var(--line));
+}
+.formula-live-box.invalid {
+  border-color: color-mix(in srgb, #ef6a5b 55%, var(--line));
+  color: #ef6a5b;
+}
+.formula-live-box > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.formula-live-box small { color: var(--muted); font-size: 11px; }
+.formula-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.formula-chip-row span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+.formula-chip-row i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.editor-top-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+}
+.editor-add-atom {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.editor-add-atom select { width: 150px; }
+.editor-section {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  background: var(--bg);
+}
+.editor-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 10px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+.editor-atom-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+.editor-atom-row {
+  display: grid;
+  grid-template-columns: 30px 28px 1fr 26px;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  cursor: pointer;
+}
+.editor-atom-row.selected { border-color: var(--primary); }
+.editor-atom-badge {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: #091119;
+}
+.editor-coords {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.editor-coords label {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 4px !important;
+  font-size: 10px;
+  color: var(--muted);
+}
+.editor-coords input {
+  padding: 4px 5px !important;
+  font-size: 11px !important;
+}
+.editor-del-btn {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+}
+.editor-del-btn:hover:not(:disabled) {
+  color: #ef6a5b;
+  border-color: #ef6a5b;
+}
+.editor-add-bond {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.editor-add-bond select { width: auto; flex: 1; min-width: 72px; }
+.editor-bond-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.editor-bond-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font-size: 11px;
+}
+.editor-bond-chip button {
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--muted);
+}
+.custom-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 14px;
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+/* Account Hub & Companion Stats on Profile Page */
+.account-hub-card {
+  max-width: 1280px;
+  margin: 28px auto 0;
+  padding: 26px clamp(20px, 4vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--panel);
+}
+.account-signed-in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+.account-avatar-lg {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #07101d;
+  flex-shrink: 0;
+}
+.account-meta { flex: 1; min-width: 240px; }
+.account-meta-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.account-meta-top h2 { margin: 0; font-size: 24px; }
+.account-provider-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid color-mix(in srgb, var(--ok) 45%, var(--line));
+  color: var(--ok);
+}
+.account-subline { margin: 5px 0 0; font-size: 13px; color: var(--muted); }
+.account-bio { margin: 8px 0 0; font-size: 13px; line-height: 1.5; }
+.account-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.account-auth-split {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 32px;
+  align-items: center;
+}
+.account-auth-pitch h2 { font-size: clamp(22px, 2.6vw, 32px); margin: 10px 0 12px; letter-spacing: -0.02em; }
+.account-auth-pitch p { color: var(--muted); line-height: 1.65; margin: 0 0 16px; }
+.account-benefit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.account-benefit-list span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text);
+}
+.account-benefit-list svg { color: var(--primary); }
+.account-sync-hint { font-size: 11px; color: var(--muted); }
+.account-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.auth-mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.auth-mode-tabs button {
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+.auth-mode-tabs button.active {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+.account-auth-form label,
+.account-edit-drawer label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.account-auth-form label span,
+.account-edit-drawer label span { font-size: 11px; color: var(--muted); }
+.account-auth-form input,
+.account-auth-form select,
+.account-edit-drawer input,
+.account-edit-drawer textarea {
+  padding: 9px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+}
+.auth-row-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.account-edit-drawer {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.account-edit-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+.companion-stats-strip {
+  max-width: 1280px;
+  margin: 18px auto 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.companion-stats-strip > div {
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+}
+.companion-stats-strip span {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.companion-stats-strip strong {
+  display: block;
+  font-size: 28px;
+  margin-top: 6px;
+}
+
+.profile-tabs {
+  max-width: 1280px;
+  margin: 26px auto 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.profile-tabs button {
+  height: 40px;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+.profile-tabs button.active {
+  color: var(--primary);
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 10%, var(--panel));
+}
+.profile-tab-panel {
+  max-width: 1280px;
+  margin: 18px auto 0;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+}
+.section-inline-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.inline-action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--primary);
+  font-weight: 700;
+}
+.custom-summary-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.custom-summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.custom-summary-row strong { display: block; font-size: 14px; }
+.custom-summary-row span { font-size: 12px; color: var(--muted); }
+.data-action-stack { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.data-action-stack button {
+  height: 38px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font-size: 12px;
+  font-weight: 700;
+}
+.data-action-stack button:hover { border-color: var(--primary); color: var(--primary); }
+.saved-molecule-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+.saved-molecule-item {
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.saved-molecule-item strong { font-size: 20px; color: var(--primary); }
+.saved-molecule-item small { color: var(--muted); font-size: 11px; }
+.study-notes-list { display: flex; flex-direction: column; gap: 12px; }
+.study-note-card {
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.study-note-card strong { color: var(--primary); font-size: 14px; }
+.study-note-card p { margin: 8px 0 0; font-size: 13px; line-height: 1.6; color: var(--text); white-space: pre-wrap; }
+
+/* About Page Enhancements */
+.about-stats-strip {
+  max-width: 1280px;
+  margin: 28px auto 0;
+  padding: 0 clamp(20px, 5vw, 72px);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.about-stats-strip > div {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.about-stats-strip svg { color: var(--primary); }
+.about-stats-strip strong { font-size: 24px; letter-spacing: -0.02em; }
+.about-stats-strip span { font-size: 12px; color: var(--muted); }
+.about-stack-section {
+  max-width: 1280px;
+  margin: 42px auto 0;
+  padding: 0 clamp(20px, 5vw, 72px);
+}
+.stack-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.stack-pill {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+.team-card-meta {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--primary);
+  margin: 4px 0 8px;
+}
+.team-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 10px;
+}
+.team-card-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+}
+.lang-pill.project-pill {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  color: var(--accent);
+}
+.ref-projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 8px;
+}
+.ref-project-card {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  transition: border-color 0.2s, transform 0.2s;
+}
+a.ref-project-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+.ref-project-card > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.ref-project-card strong { font-size: 13px; color: var(--text); }
+.ref-project-card p { margin: 5px 0 0; font-size: 12px; line-height: 1.5; color: var(--muted); }
+
+/* Explorer Molar Mass Calculator */
+.formula-calc-section {
+  max-width: 1280px;
+  margin: 40px auto 0;
+  padding: 28px clamp(20px, 4vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--panel);
+}
+.formula-calc-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.formula-calc-head .detail-label { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 6px; }
+.formula-calc-head h2 { margin: 0 0 6px; font-size: clamp(22px, 2.5vw, 30px); }
+.formula-calc-head p { margin: 0; color: var(--muted); font-size: 14px; max-width: 560px; }
+.formula-calc-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.formula-calc-presets button {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font-size: 12px;
+  font-weight: 700;
+}
+.formula-calc-presets button:hover { border-color: var(--primary); color: var(--primary); }
+.formula-calc-input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.formula-calc-results { margin-top: 18px; }
+.calc-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.calc-metric-grid > div {
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.calc-metric-grid span { display: block; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.calc-metric-grid strong { display: block; font-size: 20px; margin-top: 4px; color: var(--primary); }
+.formula-calc-error { margin: 12px 0 0; color: #ef6a5b; font-size: 13px; }
+
+@media (max-width: 960px) {
+  .custom-compound-modal { grid-template-columns: 1fr; overflow-y: auto; }
+  .custom-modal-viewer { min-height: 280px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .account-auth-split { grid-template-columns: 1fr; }
+  .companion-stats-strip,
+  .about-stats-strip,
+  .calc-metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ref-projects-grid { grid-template-columns: 1fr; }
+  .custom-field-grid,
+  .custom-field-grid.three,
+  .auth-row-two { grid-template-columns: 1fr; }
+}

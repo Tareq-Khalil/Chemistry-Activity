@@ -1,7 +1,7 @@
 {
-  "name": "ATOMA",
-  "short_name": "ATOMA",
-  "description": "Science, at your fingertips.",
+  "name": "Hanno X",
+  "short_name": "Hanno X",
+  "description": "Your interactive chemistry companion.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#080d1b",

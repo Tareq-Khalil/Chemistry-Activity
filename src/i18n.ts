@@ -56,7 +56,7 @@ void i18n.use(initReactI18next).init({
         home: {
           eyebrow: 'Interactive molecular science',
           title: 'Reach beyond the visible.',
-          subtitle: 'ATOMA transforms molecular science into a tactile experience. Explore real structures and assemble molecules freely with your own hands.',
+          subtitle: 'Hanno X transforms molecular science into a tactile experience. Explore real structures and assemble molecules freely with your own hands.',
           privacy: 'Camera frames stay strictly on this device.',
           guideBadge: 'MOLECULAR GUIDE',
           guideLive: 'DAZAI / LIVE',
@@ -78,7 +78,7 @@ void i18n.use(initReactI18next).init({
         about: {
           kicker: 'ABOUT / THE PROJECT',
           title: 'Make molecular science tangible',
-          subtitle: 'ATOMA connects chemistry, computer vision, and direct manipulation through an experience built for curiosity and learning.',
+          subtitle: 'Hanno X connects chemistry, computer vision, and direct manipulation through an experience built for curiosity and learning.',
           visionTitle: 'Vision',
           visionDesc: 'Make invisible molecular structures understandable through movement and direct observation.',
           missionTitle: 'Mission',
@@ -173,7 +173,7 @@ void i18n.use(initReactI18next).init({
         contact: {
           kicker: 'CONTACT / PROJECT DESK',
           title: 'Start a conversation.',
-          subtitle: 'Share an educational use case, a technical question, or a contribution to the ATOMA project.',
+          subtitle: 'Share an educational use case, a technical question, or a contribution to the Hanno X project.',
           channel: 'Direct channel',
           secure: 'Secure server-side delivery',
           note: 'Your message is sent by the server. Email credentials are never exposed in the browser.',
@@ -194,7 +194,7 @@ void i18n.use(initReactI18next).init({
           clear: 'Clear',
           thinking: 'Dazai is thinking…',
           placeholder: 'Ask Dazai about chemistry…',
-          greeting: 'I’m Dazai, your ATOMA science guide. Ask me about atoms, molecules, geometry, or hand tracking.',
+          greeting: 'I’m Dazai, your Hanno X science guide. Ask me about atoms, molecules, geometry, or hand tracking.',
           cleared: 'Conversation cleared. I’m Dazai. What would you like to explore?',
           p1: 'How does hand tracking work?',
           p2: 'Explain molecular geometry',
@@ -255,7 +255,7 @@ void i18n.use(initReactI18next).init({
         home: {
           eyebrow: 'علوم جزيئية تفاعلية',
           title: 'اكتشف ما وراء المرئي.',
-          subtitle: 'تحوّل ATOMA علم الجزيئات إلى تجربة ملموسة. استكشف البنية الحقيقية وركّب الجزيئات بحرية تامة باستخدام يديك.',
+          subtitle: 'تحوّل Hanno X علم الجزيئات إلى تجربة ملموسة. استكشف البنية الحقيقية وركّب الجزيئات بحرية تامة باستخدام يديك.',
           privacy: 'صور الكاميرا تبقى بالكامل على جهازك.',
           guideBadge: 'المرشد العلمي',
           guideLive: 'دازاي / متصل',
@@ -277,7 +277,7 @@ void i18n.use(initReactI18next).init({
         about: {
           kicker: 'عن المشروع / الفكرة',
           title: 'اجعل علم الجزيئات ملموسًا',
-          subtitle: 'تربط ATOMA بين الكيمياء ورؤية الحاسوب والتفاعل المباشر لتقديم تجربة تعليمية ملهمة.',
+          subtitle: 'تربط Hanno X بين الكيمياء ورؤية الحاسوب والتفاعل المباشر لتقديم تجربة تعليمية ملهمة.',
           visionTitle: 'الرؤية',
           visionDesc: 'جعل البُنى الجزيئية غير المرئية مفهومة عبر الحركة والملاحظة المباشرة.',
           missionTitle: 'الرسالة',
@@ -372,7 +372,7 @@ void i18n.use(initReactI18next).init({
         contact: {
           kicker: 'تواصل / مكتب المشروع',
           title: 'ابدأ محادثة.',
-          subtitle: 'شاركنا استخدامًا تعليميًا أو سؤالًا تقنيًا أو مساهمة في مشروع ATOMA.',
+          subtitle: 'شاركنا استخدامًا تعليميًا أو سؤالًا تقنيًا أو مساهمة في مشروع Hanno X.',
           channel: 'قناة مباشرة',
           secure: 'إرسال آمن عبر الخادم',
           note: 'يتم إرسال رسالتك من الخادم دون كشف بيانات البريد في المتصفح.',
@@ -393,7 +393,7 @@ void i18n.use(initReactI18next).init({
           clear: 'مسح',
           thinking: 'دازاي يفكّر…',
           placeholder: 'اسأل دازاي عن الكيمياء…',
-          greeting: 'أنا دازاي، مرشدك العلمي في ATOMA. اسألني عن الذرات أو الجزيئات أو تتبّع اليد.',
+          greeting: 'أنا دازاي، مرشدك العلمي في Hanno X. اسألني عن الذرات أو الجزيئات أو تتبّع اليد.',
           cleared: 'تم مسح المحادثة. أنا دازاي، ماذا تود أن تستكشف؟',
           p1: 'كيف يعمل تتبّع اليد؟',
           p2: 'اشرح الهندسة الجزيئية',
@@ -454,7 +454,7 @@ void i18n.use(initReactI18next).init({
         home: {
           eyebrow: 'インタラクティブ分子科学',
           title: '見えない世界へ、手を伸ばす。',
-          subtitle: 'ATOMAは分子科学を触れられる体験へと変えます。実際の構造を探索し、自分の手で自由に分子を組み立てましょう。',
+          subtitle: 'Hanno Xは分子科学を触れられる体験へと変えます。実際の構造を探索し、自分の手で自由に分子を組み立てましょう。',
           privacy: 'カメラ映像はこの端末から外に出ません。',
           guideBadge: 'サイエンスガイド',
           guideLive: 'ダザイ / 稼働中',
@@ -476,7 +476,7 @@ void i18n.use(initReactI18next).init({
         about: {
           kicker: '概要 / プロジェクト',
           title: '分子科学を、手触りのあるものに',
-          subtitle: 'ATOMAは化学・コンピュータビジョン・直感的な操作をつなぎ、学びと発見のための体験を提供します。',
+          subtitle: 'Hanno Xは化学・コンピュータビジョン・直感的な操作をつなぎ、学びと発見のための体験を提供します。',
           visionTitle: 'ビジョン',
           visionDesc: '目に見えない分子構造を、動きと観察を通して分かりやすく伝えること。',
           missionTitle: 'ミッション',
@@ -592,7 +592,7 @@ void i18n.use(initReactI18next).init({
           clear: '消去',
           thinking: 'ダザイが考えています…',
           placeholder: '化学について質問する…',
-          greeting: 'ATOMAサイエンスガイドのダザイです。原子・分子・結合・ハンドトラッキングについて何でも聞いてください。',
+          greeting: 'Hanno Xサイエンスガイドのダザイです。原子・分子・結合・ハンドトラッキングについて何でも聞いてください。',
           cleared: '会話をクリアしました。何について探ってみましょうか？',
           p1: 'ハンドトラッキングの仕組みは？',
           p2: '分子の形を説明して',
