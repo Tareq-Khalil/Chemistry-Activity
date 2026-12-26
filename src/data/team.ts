@@ -82,6 +82,10 @@ export const team: TeamMember[] = [
     name: 'Yasmin Yasser',
     studentId: '120260535',
     university: 'E-JUST · 1st Year FoE',
+    introduction:
+      'Engineering student who wants to learn more about energy management and lead the world to renewable and sustainable energy.',
+    languages: ['Arabic', 'English', 'German', 'Japanese'],
+    interests: 'Languages • Communication with Different Cultures • Exploring the World • Renewable Energy • Environment',
   },
   {
     id: 'malak-abdelazem',
