@@ -247,24 +247,6 @@ export default function AboutPage() {
                       ),
                     )}
                   </div>
-
-                  {selectedGithub && (
-                    <a
-                      href={selectedGithub}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="ref-github-banner"
-                    >
-                      <div>
-                        <Github size={18} />
-                        <span>
-                          <strong>For more work, open GitHub</strong>
-                          <small>{selectedGithub.replace(/^https?:\/\//, '').replace(/\/$/, '')}</small>
-                        </span>
-                      </div>
-                      <ArrowUpRight size={16} />
-                    </a>
-                  )}
                 </div>
               )}
 
