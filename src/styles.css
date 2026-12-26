@@ -3764,3 +3764,329 @@ a.feature-bento-card:hover {
   .learn-sidebar { position: static; }
   .custom-tab-bar.three { grid-template-columns: 1fr; }
 }
+
+/* =====================================================================
+   Phase 3: ConceptBadge SVG Emblems, Modern Contact Page & Full
+   Responsive Polish (Desktop / Tablet / Mobile)
+   ===================================================================== */
+
+.concept-badge {
+  display: inline-grid;
+  place-items: center;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  flex-shrink: 0;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+}
+.concept-badge svg {
+  display: block;
+}
+.concept-badge-sm {
+  width: 34px;
+  height: 34px;
+  padding: 5px;
+  border-radius: 10px;
+}
+.concept-badge-sm svg {
+  width: 24px;
+  height: 24px;
+}
+.concept-badge-lg {
+  width: 96px;
+  height: 96px;
+  padding: 16px;
+  border-radius: 24px;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.28);
+}
+.concept-badge-lg svg {
+  width: 64px;
+  height: 64px;
+}
+
+.learn-calc-panel {
+  margin-left: clamp(20px, 5vw, 72px);
+  margin-right: clamp(20px, 5vw, 72px);
+  margin-top: 40px;
+  max-width: 1136px;
+  scroll-margin-top: 96px;
+}
+@media (min-width: 1280px) {
+  .learn-calc-panel {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: calc(1280px - 144px);
+  }
+}
+
+/* Redesigned Professional Contact Page */
+.contact-modern-layout {
+  max-width: 1280px;
+  margin: 34px auto 0;
+  padding: 0 clamp(20px, 5vw, 72px) 60px;
+  display: grid;
+  grid-template-columns: minmax(280px, 0.9fr) minmax(340px, 1.35fr);
+  gap: 28px;
+  align-items: start;
+}
+.contact-info-card {
+  padding: 28px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.contact-info-card h2 {
+  margin: 0 0 10px;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+}
+.contact-aside-lead {
+  margin: 0 0 22px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.contact-reason-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.contact-reason-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.contact-reason-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--primary) 14%, var(--panel));
+  color: var(--primary);
+  flex-shrink: 0;
+}
+.contact-reason-item strong {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 2px;
+}
+.contact-reason-item small {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.contact-modern-form {
+  padding: clamp(22px, 3vw, 34px);
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.contact-modern-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.contact-modern-form label > span {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.contact-modern-form input,
+.contact-modern-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  transition: border-color 0.2s;
+}
+.contact-modern-form input:focus,
+.contact-modern-form textarea:focus {
+  border-color: var(--primary);
+  outline: none;
+}
+.contact-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.inquiry-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.inquiry-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.inquiry-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.inquiry-pill {
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: all 0.18s;
+}
+.inquiry-pill:hover {
+  border-color: color-mix(in srgb, var(--primary) 55%, var(--line));
+  color: var(--text);
+}
+.inquiry-pill.active {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 14%, var(--panel));
+  color: var(--primary);
+}
+.contact-submit-btn {
+  align-self: flex-start;
+  min-width: 190px;
+}
+
+/* Full Responsive Audit & Polish */
+@media (max-width: 1024px) {
+  .contact-modern-layout {
+    grid-template-columns: 1fr;
+  }
+  .learn-modern-layout {
+    grid-template-columns: 1fr;
+  }
+  .learn-sidebar {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .learn-calc-shortcut {
+    grid-column: span 2;
+  }
+  .account-hub-card,
+  .companion-stats-strip,
+  .profile-tabs,
+  .profile-tab-panel {
+    margin-left: clamp(16px, 4vw, 32px);
+    margin-right: clamp(16px, 4vw, 32px);
+  }
+}
+
+@media (max-width: 768px) {
+  .site-header {
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    padding: 0 16px;
+  }
+  .page-header {
+    padding: 40px 18px 26px;
+  }
+  .page-header h1 {
+    font-size: clamp(30px, 8.5vw, 46px);
+  }
+  .learn-sidebar {
+    grid-template-columns: 1fr;
+  }
+  .learn-calc-shortcut {
+    grid-column: auto;
+  }
+  .learn-reader {
+    padding: 20px 16px;
+  }
+  .learn-reader-banner {
+    gap: 16px;
+  }
+  .concept-badge-lg {
+    width: 74px;
+    height: 74px;
+    padding: 12px;
+    border-radius: 18px;
+  }
+  .concept-badge-lg svg {
+    width: 48px;
+    height: 48px;
+  }
+  .contact-form-row {
+    grid-template-columns: 1fr;
+  }
+  .contact-submit-btn {
+    width: 100%;
+  }
+  .molecules-header-row {
+    align-items: flex-start;
+  }
+  .add-compound-btn {
+    width: 100%;
+  }
+  .molecule-modal.upgraded {
+    grid-template-columns: 1fr;
+    width: 96vw;
+    max-height: 92vh;
+    overflow-y: auto;
+  }
+  .molecule-modal.upgraded .molecule-viewer {
+    min-height: 260px;
+  }
+  .custom-compound-modal {
+    width: 96vw;
+    max-height: 92vh;
+  }
+  .custom-modal-form {
+    padding: 18px 16px;
+    max-height: none;
+  }
+  .cam-stage {
+    height: 250px;
+  }
+  .about-stats-strip,
+  .about-showcase-section,
+  .learn-toolbar,
+  .learn-modern-layout,
+  .contact-modern-layout {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .learn-calc-panel {
+    margin-left: 16px;
+    margin-right: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .companion-stats-strip,
+  .about-stats-strip,
+  .calc-metric-grid,
+  .live-demo-metrics {
+    grid-template-columns: 1fr;
+  }
+  .inquiry-pills {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .inquiry-pill {
+    justify-content: center;
+  }
+  .learn-progress-card {
+    width: 100%;
+    min-width: 0;
+  }
+  .viewer-cta-row .button {
+    flex: 1;
+    min-width: 120px;
+  }
+}

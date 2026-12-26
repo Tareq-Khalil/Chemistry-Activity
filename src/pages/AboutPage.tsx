@@ -341,7 +341,7 @@ export default function AboutPage() {
       {/* Creative Interactive Showcase — What Hanno X Does */}
       <section className="about-showcase-section" aria-label="What Hanno X does">
         <div className="section-heading">
-          <h2>What Hanno X does — in action</h2>
+          <h2>What Hanno X does | in action</h2>
           <span>Interactive overview</span>
         </div>
 
@@ -441,7 +441,7 @@ export default function AboutPage() {
                       </small>
                     ))}
                   </div>
-                  <Link to="/explore" className="inline-action-link">
+                  <Link to="/learn#calculator" className="inline-action-link">
                     <FlaskConical size={13} /> Open full calculator <ArrowUpRight size={13} />
                   </Link>
                 </div>
@@ -478,7 +478,6 @@ export default function AboutPage() {
               >
                 <div className="team-card-glow" aria-hidden="true" />
                 <div className="team-avatar">
-                  <span className="team-index">0{index + 1}</span>
                   <div className="avatar-placeholder">
                     {member.photo ? (
                       <img src={member.photo} alt={member.name} />

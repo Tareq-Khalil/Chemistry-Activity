@@ -43,8 +43,8 @@ export default {
       return jsonResponse(request, { error: "Email delivery is not configured on the server." }, 503);
     }
 
-    // Build allowlisted recipient pool from CONTACT_TO + comma-separated CONTACT_RECIPIENTS
-    // Defaults also include the Hanno X team emails ready for multi-recipient sending.
+    // Always send to every registered email in the team pool.
+    // Add more emails anytime via the CONTACT_RECIPIENTS secret (comma-separated).
     const configuredPool = [
       ...(destination ? destination.split(",") : []),
       ...extraRecipientsEnv.split(","),
@@ -53,18 +53,7 @@ export default {
     ]
       .map((e) => e.trim().toLowerCase())
       .filter((e) => validEmail(e));
-    const allowedSet = new Set(configuredPool);
-
-    const requested = Array.isArray(body.recipients)
-      ? body.recipients
-          .filter((item): item is string => typeof item === "string")
-          .map((item) => item.trim().toLowerCase())
-          .filter((item) => allowedSet.has(item))
-      : [];
-
-    const toList = requested.length > 0
-      ? Array.from(new Set(requested))
-      : Array.from(allowedSet);
+    const toList = Array.from(new Set(configuredPool));
 
     if (toList.length === 0) {
       return jsonResponse(request, { error: "No valid recipients configured." }, 400);

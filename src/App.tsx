@@ -8,7 +8,6 @@ const HomePage = lazy(() => import('./pages/HomePage'))
 const LaboratoryPage = lazy(() => import('./pages/LaboratoryPage'))
 const ExperimentPage = lazy(() => import('./pages/ExperimentPage'))
 const BuilderPage = lazy(() => import('./pages/BuilderPage'))
-const ExplorerPage = lazy(() => import('./pages/ExplorerPage'))
 const AboutPage = lazy(() => import('./pages/AboutPage'))
 const ProfilePage = lazy(() => import('./pages/ProfilePage'))
 const LearnPage = lazy(() => import('./pages/LearnPage'))
@@ -32,7 +31,6 @@ export function App() {
             <Route path="/laboratory/:experimentId" element={<ExperimentPage />} />
             <Route path="/builder" element={<BuilderPage />} />
             <Route path="/molecules" element={<BuilderPage />} />
-            <Route path="/explore" element={<ExplorerPage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/profile" element={<ProfilePage />} />
             <Route path="/learn" element={<LearnPage />} />

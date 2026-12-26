@@ -19,6 +19,8 @@ import {
   Share2,
   Sparkles,
 } from 'lucide-react'
+import { ConceptBadge } from '../components/ConceptBadge'
+import { parseFormula } from '../lib/chemistryUtils'
 
 type Lang = 'en' | 'ar' | 'ja'
 
@@ -169,7 +171,7 @@ const lessons: LessonModule[] = [
         ja: 'フッ素は電気陰性度3.98で全元素中最大です。',
       },
     },
-    cta: { label: 'Test ΔEN in the calculator', to: '/explore' },
+    cta: { label: 'Test ΔEN in the calculator', to: '#calculator' },
   },
   {
     id: 'bonds',
@@ -462,7 +464,7 @@ const lessons: LessonModule[] = [
         ja: 'Caが1個、Oが2個、Hが2個で合計5個です。',
       },
     },
-    cta: { label: 'Open Molar Mass Calculator', to: '/explore' },
+    cta: { label: 'Open Molar Mass Calculator', to: '#calculator' },
   },
   {
     id: 'acids-bases',
@@ -543,6 +545,8 @@ export default function LearnPage() {
   const [category, setCategory] = useState<'all' | LessonModule['category']>('all')
   const [completedIds, setCompletedIds] = useState<string[]>(loadCompleted)
   const [quizChoice, setQuizChoice] = useState<Record<string, number>>({})
+  const [calcFormula, setCalcFormula] = useState('C6H12O6')
+  const calc = useMemo(() => parseFormula(calcFormula), [calcFormula])
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase()
@@ -558,7 +562,6 @@ export default function LearnPage() {
   }, [search, category])
 
   const selected = lessons.find((item) => item.id === selectedId) ?? lessons[0]
-  const Icon = selected.icon
   const pickedOption = quizChoice[selected.id]
   const isCompleted = completedIds.includes(selected.id)
   const progressPct = Math.round((completedIds.length / lessons.length) * 100)
@@ -623,7 +626,6 @@ export default function LearnPage() {
       <div className="learn-modern-layout">
         <aside className="learn-sidebar" aria-label="Lesson modules">
           {filtered.map((lesson) => {
-            const LessonIcon = lesson.icon
             const done = completedIds.includes(lesson.id)
             return (
               <button
@@ -633,7 +635,7 @@ export default function LearnPage() {
                 onClick={() => setSelectedId(lesson.id)}
               >
                 <div className="learn-nav-top">
-                  <span className="learn-nav-icon"><LessonIcon size={15} /></span>
+                  <ConceptBadge id={lesson.id} size="sm" />
                   <span className="learn-nav-index">{lesson.index}</span>
                   {done && <CheckCircle2 size={14} className="learn-done-icon" />}
                 </div>
@@ -645,14 +647,14 @@ export default function LearnPage() {
               </button>
             )
           })}
-          <Link to="/explore" className="learn-calc-shortcut">
+          <a href="#calculator" className="learn-calc-shortcut">
             <Calculator size={16} />
             <div>
               <strong>Molar Mass Calculator</strong>
               <small>Compute formulas & % composition</small>
             </div>
             <ArrowUpRight size={14} />
-          </Link>
+          </a>
         </aside>
 
         <motion.article
@@ -663,12 +665,7 @@ export default function LearnPage() {
           transition={{ duration: 0.28 }}
         >
           <div className="learn-reader-banner">
-            <div className="learn-reader-visual">
-              <div className="orbital ring-one"><span className="electron-dot" /></div>
-              <div className="orbital ring-two"><span className="electron-dot" /></div>
-              <div className="nucleus" />
-              <span className="learn-banner-glyph"><Icon size={24} /></span>
-            </div>
+            <ConceptBadge id={selected.id} size="lg" />
             <div className="learn-reader-intro">
               <div className="learn-badge-row">
                 <span className="detail-label">{selected.index}</span>
@@ -798,12 +795,66 @@ export default function LearnPage() {
               <CheckCircle2 size={16} />
               {isCompleted ? 'Completed' : 'Mark module complete'}
             </button>
-            <Link to={selected.cta.to} className="button secondary">
-              <FlaskConical size={15} /> {selected.cta.label} <ArrowUpRight size={15} />
-            </Link>
+            {selected.cta.to.startsWith('#') ? (
+              <a href={selected.cta.to} className="button secondary">
+                <Calculator size={15} /> {selected.cta.label} <ArrowUpRight size={15} />
+              </a>
+            ) : (
+              <Link to={selected.cta.to} className="button secondary">
+                <FlaskConical size={15} /> {selected.cta.label} <ArrowUpRight size={15} />
+              </Link>
+            )}
           </div>
         </motion.article>
       </div>
+
+      {/* Embedded Companion Calculator (moved from removed Explore page) */}
+      <section id="calculator" className="formula-calc-section learn-calc-panel" aria-label="Molar mass calculator">
+        <div className="formula-calc-head">
+          <div>
+            <p className="detail-label"><Calculator size={13} /> CHEMISTRY COMPANION TOOL</p>
+            <h2>Molar Mass & Composition Calculator</h2>
+            <p>Type any formula — including parentheses like <code>Ca(OH)2</code> or <code>Al2(SO4)3</code> — for instant molar mass, atom count, and polarity estimate.</p>
+          </div>
+          <div className="formula-calc-presets">
+            {['H2O', 'H2SO4', 'Ca(OH)2', 'C6H12O6', 'NH4NO3'].map((preset) => (
+              <button type="button" key={preset} onClick={() => setCalcFormula(preset)}>{preset}</button>
+            ))}
+          </div>
+        </div>
+        <input
+          className="formula-calc-input"
+          value={calcFormula}
+          onChange={(e) => setCalcFormula(e.target.value)}
+          placeholder="e.g. C2H5OH, Mg(NO3)2, NaCl"
+          aria-label="Chemical formula"
+        />
+        {calc.valid ? (
+          <div className="formula-calc-results">
+            <div className="calc-metric-grid">
+              <div><span>Formula</span><strong>{calc.formatted}</strong></div>
+              <div><span>Molar Mass</span><strong>{calc.molarMass.toFixed(3)} g/mol</strong></div>
+              <div><span>Total Atoms</span><strong>{calc.totalAtoms}</strong></div>
+              <div><span>Bond Character</span><strong>{calc.estimatedPolarity}</strong></div>
+            </div>
+            <div className="mass-bar">
+              {calc.breakdown.map((b) => (
+                <i key={b.symbol} style={{ width: `${b.percent}%`, background: b.color }} />
+              ))}
+            </div>
+            <div className="mass-legend">
+              {calc.breakdown.map((b) => (
+                <small key={b.symbol}>
+                  <i style={{ background: b.color }} />
+                  {b.name} ({b.symbol}×{b.count}) · {b.mass.toFixed(2)} g/mol · {b.percent.toFixed(1)}%
+                </small>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <p className="formula-calc-error">{calc.error}</p>
+        )}
+      </section>
     </div>
   )
 }

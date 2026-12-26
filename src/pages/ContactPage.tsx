@@ -1,59 +1,27 @@
 import { FormEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Mail, Send, Users } from 'lucide-react'
+import { Lightbulb, MessageSquareWarning, Send, Sparkles, UserPlus } from 'lucide-react'
 import { readFunctionError, resolveFunctionEndpoint, supabaseFunctionHeaders } from '../lib/supabaseFunctions'
 
-export interface ContactRecipient {
-  id: string
-  name: string
-  email: string
-  label: string
-}
+type InquiryType = 'suggestion' | 'complaint' | 'join-team' | 'general'
 
-/**
- * Add or update team recipient emails here anytime.
- * Make sure any added emails are also listed in the Supabase Edge Function
- * secret CONTACT_RECIPIENTS (or CONTACT_TO) when deploying server-side mail.
- */
-export const CONTACT_RECIPIENTS: ContactRecipient[] = [
-  {
-    id: 'tareq',
-    name: 'Tareq Khalil',
-    email: 'tareqkhalil1514@gmail.com',
-    label: 'Tareq Khalil',
-  },
-  {
-    id: 'fares',
-    name: 'Fares Elzouhiry',
-    email: 'fares@faress.dev',
-    label: 'Fares Elzouhiry',
-  },
-  // Add more team members here whenever their emails are ready:
-  // { id: 'yasmin', name: 'Yasmin Yasser', email: 'yasmin@example.com', label: 'Yasmin Yasser' },
-  // { id: 'malak', name: 'Malak Abdelazem', email: 'malak@example.com', label: 'Malak Abdelazem' },
+const INQUIRY_OPTIONS: Array<{
+  id: InquiryType
+  label: string
+  hint: string
+  icon: typeof Lightbulb
+}> = [
+  { id: 'suggestion', label: 'Suggestion', hint: 'Ideas for features, molecules, or lessons', icon: Lightbulb },
+  { id: 'complaint', label: 'Complaint', hint: 'Report a bug or something that felt wrong', icon: MessageSquareWarning },
+  { id: 'join-team', label: 'Join the team', hint: 'Collaborate on Hanno X with us at E-JUST', icon: UserPlus },
+  { id: 'general', label: 'General', hint: 'Questions, partnerships, or feedback', icon: Sparkles },
 ]
 
 export default function ContactPage() {
   const { t } = useTranslation()
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'setup' | 'error'>('idle')
   const [errorMessage, setErrorMessage] = useState('')
-  const [selectedRecipients, setSelectedRecipients] = useState<string[]>(
-    CONTACT_RECIPIENTS.map((r) => r.email),
-  )
-
-  function toggleRecipient(email: string) {
-    setSelectedRecipients((prev) =>
-      prev.includes(email)
-        ? prev.length > 1
-          ? prev.filter((item) => item !== email)
-          : prev
-        : [...prev, email],
-    )
-  }
-
-  function selectAllRecipients() {
-    setSelectedRecipients(CONTACT_RECIPIENTS.map((r) => r.email))
-  }
+  const [inquiryType, setInquiryType] = useState<InquiryType>('suggestion')
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -70,10 +38,13 @@ export default function ContactPage() {
       setStatus('setup')
       return
     }
+    const rawSubject = String(form.get('subject') ?? '').trim()
+    const label = INQUIRY_OPTIONS.find((opt) => opt.id === inquiryType)?.label ?? 'General'
     try {
       const payload = {
         ...Object.fromEntries(form.entries()),
-        recipients: selectedRecipients,
+        inquiryType: label,
+        subject: `[${label}] ${rawSubject}`,
       }
       const response = await fetch(endpoint, {
         method: 'POST',
@@ -82,14 +53,14 @@ export default function ContactPage() {
       })
       if (!response.ok) {
         setErrorMessage(response.status === 401
-          ? 'Function authorization failed. Check VITE_SUPABASE_ANON_KEY and the deployed function.'
+          ? 'Could not authorize the request. Please check your configuration.'
           : await readFunctionError(response))
         setStatus('error')
         return
       }
       const data = await response.json().catch(() => null) as { sent?: unknown } | null
       if (data?.sent !== true) {
-        setErrorMessage('Not sent: the deployed atoma-contact function did not confirm delivery. Redeploy it.')
+        setErrorMessage('The message could not be confirmed. Please try again later.')
         setStatus('error')
         return
       }
@@ -103,60 +74,97 @@ export default function ContactPage() {
 
   return (
     <div className="contact-page">
-      <header className="page-header">
-        <p className="page-kicker">{t('contact.kicker')}</p>
-        <h1>{t('contact.title')}</h1>
-        <p>{t('contact.subtitle')}</p>
+      <header className="page-header contact-hero-header">
+        <p className="page-kicker">GET IN TOUCH · HANNO X TEAM</p>
+        <h1>We’d love to hear from you.</h1>
+        <p>Have a suggestion, a complaint, or want to join the team? Fill out the form below and your message will reach our entire team right away.</p>
       </header>
-      <section className="contact-layout">
-        <aside>
-          <span>{t('contact.channel')}</span>
-          <span className="direct-email"><Mail size={17} /> {t('contact.secure')}</span>
-          <p>{t('contact.note')}</p>
-          <div className="contact-direct-list">
-            <small>Direct team emails</small>
-            {CONTACT_RECIPIENTS.map((person) => (
-              <a key={person.id} href={`mailto:${person.email}`}>
-                <strong>{person.name}</strong>
-                <span>{person.email}</span>
-              </a>
-            ))}
+
+      <section className="contact-layout contact-modern-layout">
+        <aside className="contact-info-card">
+          <h2>How can we help?</h2>
+          <p className="contact-aside-lead">Every submission is automatically delivered to all registered Hanno X team members so nothing gets missed.</p>
+
+          <div className="contact-reason-list">
+            {INQUIRY_OPTIONS.map((item) => {
+              const Icon = item.icon
+              return (
+                <div key={item.id} className="contact-reason-item">
+                  <span className="contact-reason-icon"><Icon size={16} /></span>
+                  <div>
+                    <strong>{item.label}</strong>
+                    <small>{item.hint}</small>
+                  </div>
+                </div>
+              )
+            })}
           </div>
         </aside>
-        <form onSubmit={submit}>
-          <div className="recipient-picker">
-            <div className="recipient-picker-head">
-              <span><Users size={14} /> Send to</span>
-              <button type="button" onClick={selectAllRecipients}>Select all</button>
-            </div>
-            <div className="recipient-chips">
-              {CONTACT_RECIPIENTS.map((person) => {
-                const active = selectedRecipients.includes(person.email)
+
+        <form className="contact-modern-form" onSubmit={submit}>
+          <div className="inquiry-selector">
+            <span className="inquiry-label">What is this about?</span>
+            <div className="inquiry-pills" role="radiogroup" aria-label="Inquiry type">
+              {INQUIRY_OPTIONS.map((opt) => {
+                const Icon = opt.icon
                 return (
                   <button
                     type="button"
-                    key={person.id}
-                    className={`recipient-chip ${active ? 'active' : ''}`}
-                    onClick={() => toggleRecipient(person.email)}
+                    key={opt.id}
+                    role="radio"
+                    aria-checked={inquiryType === opt.id}
+                    className={`inquiry-pill ${inquiryType === opt.id ? 'active' : ''}`}
+                    onClick={() => setInquiryType(opt.id)}
                   >
-                    <strong>{person.label}</strong>
-                    <small>{person.email}</small>
+                    <Icon size={14} /> {opt.label}
                   </button>
                 )
               })}
             </div>
           </div>
 
-          <label>{t('contact.name')}<input name="name" required minLength={2} maxLength={80} autoComplete="name" /></label>
-          <label>{t('contact.email')}<input name="email" type="email" required maxLength={254} autoComplete="email" /></label>
-          <label>{t('contact.subject')}<input name="subject" required minLength={3} maxLength={120} /></label>
-          <label>{t('contact.message')}<textarea name="message" required minLength={10} maxLength={3000} /></label>
+          <div className="contact-form-row">
+            <label>
+              <span>{t('contact.name')}</span>
+              <input name="name" required minLength={2} maxLength={80} autoComplete="name" placeholder="Your full name" />
+            </label>
+            <label>
+              <span>{t('contact.email')}</span>
+              <input name="email" type="email" required maxLength={254} autoComplete="email" placeholder="you@example.com" />
+            </label>
+          </div>
+
+          <label>
+            <span>{t('contact.subject')}</span>
+            <input name="subject" required minLength={3} maxLength={105} placeholder="Short title for your message" />
+          </label>
+
+          <label>
+            <span>{t('contact.message')}</span>
+            <textarea
+              name="message"
+              required
+              minLength={10}
+              maxLength={3000}
+              rows={5}
+              placeholder={
+                inquiryType === 'join-team'
+                  ? 'Tell us about yourself, your skills, and how you’d like to contribute…'
+                  : inquiryType === 'complaint'
+                    ? 'Tell us what went wrong so we can fix it quickly…'
+                    : 'Share your thoughts with the Hanno X team…'
+              }
+            />
+          </label>
+
           <label className="contact-trap" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
-          <button className="button primary" type="submit" disabled={status === 'sending'}>
+
+          <button className="button primary contact-submit-btn" type="submit" disabled={status === 'sending'}>
             <Send size={16} />
-            {status === 'sending' ? t('contact.sending') : t('contact.send')}
+            {status === 'sending' ? t('contact.sending') : 'Send to the team'}
           </button>
-          {status === 'sent' && <p className="form-status success" role="status">{t('contact.sent')}</p>}
+
+          {status === 'sent' && <p className="form-status success" role="status">Thank you! Your message has been sent to the Hanno X team.</p>}
           {status === 'setup' && <p className="form-status" role="status">{t('contact.setup')}</p>}
           {status === 'error' && <p className="form-status error" role="alert">{errorMessage || t('contact.error')}</p>}
         </form>

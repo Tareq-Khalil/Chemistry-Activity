@@ -121,12 +121,12 @@ export default function HomePage() {
             </Link>
           </motion.div>
           <motion.div variants={item}>
-            <Link className="experience-card" to="/explore">
+            <Link className="experience-card" to="/learn">
               <span className="card-index">03</span>
               <AtomIcon />
               <div>
-                <h3>{t('home.cards.explorerTitle')}</h3>
-                <p>{t('home.cards.explorerDesc')}</p>
+                <h3>{t('nav.learn')}</h3>
+                <p>8 interactive modules, VSEPR geometry, quizzes & molar mass calculator.</p>
               </div>
             </Link>
           </motion.div>
