@@ -4333,3 +4333,238 @@ a.feature-bento-card:hover {
     padding: 0 12px;
   }
 }
+
+/* =====================================================================
+   Phase 5: Learn Page Complete Responsive Overhaul
+   ===================================================================== */
+
+.learn-page.modern-learn {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  overflow-x: clip;
+}
+.learn-hero-header > div {
+  min-width: 0;
+  max-width: 100%;
+}
+.learn-toolbar .search-box {
+  flex: 1 1 260px;
+  min-width: 0;
+  max-width: 100%;
+}
+.learn-toolbar .search-box input {
+  min-width: 0;
+  width: 100%;
+}
+.learn-toolbar .filter-row {
+  min-width: 0;
+  max-width: 100%;
+}
+.learn-modern-layout,
+.learn-sidebar,
+.learn-nav-card,
+.learn-reader,
+.learn-reader-intro,
+.learn-section-block,
+.learn-table-wrap,
+.learn-formula-box,
+.learn-quiz-card,
+.learn-calc-panel {
+  min-width: 0;
+  max-width: 100%;
+}
+.learn-reader-intro {
+  min-width: 0 !important;
+  flex: 1;
+}
+.learn-reader-intro h2,
+.learn-tagline,
+.learn-body-text,
+.learn-formula-box strong,
+.learn-point-card p,
+.learn-quiz-card h3 {
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+.learn-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.learn-table-wrap table {
+  min-width: 440px;
+}
+.learn-done-icon,
+.learn-progress-top strong,
+.learn-calc-shortcut svg:last-child {
+  margin-left: 0;
+  margin-inline-start: auto;
+}
+.learn-formula-box strong {
+  font-size: clamp(16px, 2.2vw, 24px);
+  line-height: 1.35;
+}
+.learn-calc-panel {
+  width: auto;
+}
+.formula-calc-head > div {
+  min-width: 0;
+  max-width: 100%;
+}
+.formula-calc-head code {
+  overflow-wrap: anywhere;
+}
+.formula-calc-input {
+  min-width: 0;
+  max-width: 100%;
+}
+.calc-metric-grid strong {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1024px) {
+  .learn-modern-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .learn-sidebar {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .learn-calc-shortcut {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .learn-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 0 16px;
+  }
+  .learn-toolbar .search-box {
+    flex: none;
+    width: 100%;
+  }
+  .learn-toolbar .filter-row {
+    width: 100%;
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .learn-toolbar .filter-row::-webkit-scrollbar {
+    display: none;
+  }
+  .learn-toolbar .filter-row button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .learn-modern-layout {
+    padding: 0 16px;
+    margin-top: 16px;
+  }
+  .learn-sidebar {
+    display: flex !important;
+    flex-direction: row !important;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 10px;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+  }
+  .learn-sidebar::-webkit-scrollbar {
+    display: none;
+  }
+  .learn-nav-card {
+    flex: 0 0 min(78vw, 240px);
+    padding: 12px 14px;
+  }
+  .learn-calc-shortcut {
+    flex: 0 0 min(78vw, 240px);
+    margin-top: 0;
+  }
+  .learn-reader {
+    padding: 18px 16px;
+    gap: 18px;
+    border-radius: 16px;
+  }
+  .learn-reader-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding-bottom: 16px;
+  }
+  .learn-reader-intro h2 {
+    font-size: clamp(22px, 6.2vw, 30px);
+    line-height: 1.15;
+  }
+  .learn-tagline,
+  .learn-body-text {
+    font-size: 14px;
+    line-height: 1.68;
+  }
+  .learn-points-grid,
+  .learn-examples-grid,
+  .learn-callouts-row,
+  .learn-quiz-options {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .learn-quiz-card {
+    padding: 16px 14px;
+  }
+  .learn-quiz-opt {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+  .learn-reader-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .learn-reader-footer .button {
+    width: 100%;
+    justify-content: center;
+  }
+  .learn-calc-panel {
+    margin: 28px 16px 0;
+    padding: 20px 16px;
+    border-radius: 16px;
+  }
+  .formula-calc-input {
+    font-size: 16px;
+    padding: 12px 14px;
+  }
+  .calc-metric-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .calc-metric-grid strong {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .calc-metric-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .learn-progress-card {
+    width: 100%;
+    min-width: 0;
+  }
+  .learn-formula-box {
+    padding: 14px 16px;
+  }
+  .learn-formula-box strong {
+    font-size: 15px;
+  }
+  .learn-point-card,
+  .learn-example-card,
+  .mistake-note,
+  .science-note {
+    padding: 12px 14px;
+  }
+}
