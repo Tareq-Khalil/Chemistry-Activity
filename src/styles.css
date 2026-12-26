@@ -1138,6 +1138,7 @@ a{text-decoration:none}
   color: #5eb9d5;
 }
 .ref-about-text {
+  white-space: pre-line;
   margin: 0;
   font-size: 15px;
   line-height: 1.78;

@@ -90,6 +90,7 @@ export default function AboutPage() {
   const selectedUniversity = cleanText(selected?.university)
   const selectedId = cleanText(selected?.studentId)
   const selectedQuote = cleanText(selected?.quote)
+  const selectedSpoken = getLanguages(selected?.languages)
   const selectedLanguages = getLanguages(selected?.favoriteLanguage)
   const selectedTech = cleanText(selected?.favoriteTechnology)
   const selectedSubject = cleanText(selected?.favoriteSubject)
@@ -247,6 +248,15 @@ export default function AboutPage() {
                       ),
                     )}
                   </div>
+                </div>
+              )}
+
+              {selectedSpoken.length > 0 && (
+                <div className="ref-info-box">
+                  <span className="ref-info-label">
+                    <Globe2 size={14} /> {t('about.languages')}
+                  </span>
+                  <p className="ref-info-value">{selectedSpoken.join(', ')}</p>
                 </div>
               )}
 
@@ -460,6 +470,7 @@ export default function AboutPage() {
         <div className="team-grid">
           {team.map((member, index) => {
             const aboutPreview = cleanText(member.introduction)
+            const spoken = getLanguages(member.languages)
             const languages = getLanguages(member.favoriteLanguage)
             const visibleLangs = languages.slice(0, 3)
             const extraLangCount = Math.max(0, languages.length - visibleLangs.length)
@@ -498,8 +509,17 @@ export default function AboutPage() {
                   {aboutPreview && (
                     <p className="team-card-desc">{truncateText(aboutPreview, 96)}</p>
                   )}
+                  {spoken.length > 0 && (
+                    <div className="team-lang-row">
+                      <Globe2 size={13} aria-label={t('about.languages')} />
+                      {spoken.map((lang) => (
+                        <span key={lang} className="lang-pill">{lang}</span>
+                      ))}
+                    </div>
+                  )}
                   {visibleLangs.length > 0 && (
                     <div className="team-lang-row">
+                      <Code2 size={13} aria-label={t('about.favLanguages')} />
                       {visibleLangs.map((lang) => (
                         <span key={lang} className="lang-pill">{lang}</span>
                       ))}

@@ -19,6 +19,7 @@ export interface TeamMember {
   linkedin?: string
   github?: string
   twitter?: string
+  languages?: string[]
   favoriteLanguage?: string | string[]
   favoriteTechnology?: string
   favoriteSubject?: string
@@ -32,7 +33,7 @@ export const team: TeamMember[] = [
   {
     id: 'tareq-khalil',
     name: 'Tareq Khalil',
-    studentId: '10260526',
+    studentId: '120260526',
     university: 'E-JUST · 1st Year FoE',
     email: 'tareqkhalil1514@gmail.com',
     github: 'https://github.com/Tareq-Khalil',
@@ -41,7 +42,9 @@ export const team: TeamMember[] = [
     instagram: 'https://www.instagram.com/tareqkhalil_281?cnvx=a2VidWYxMG02bnNy',
     introduction:
       'Full-Stack Web Developer who spends most of his time leveling up different tech skill trees: Machine Learning Engineer, Game Developer, App Developer, and Data Analyst. Think of it like grinding multiple classes in an RPG until the build becomes slightly overpowered. I’m also an otaku, hack clubber and animator, so most of my inspiration comes from anime, late-night coding arcs, and the belief that every project deserves at least a little main-character energy.',
-    favoriteLanguage: ['Japanese', 'JavaScript', 'Python', 'TypeScript', 'Markdown'],
+    languages: ['Arabic', 'English', 'German', 'Japanese'],
+    favoriteLanguage: ['JavaScript', 'Python', 'TypeScript', 'Markdown'],
+    interests: 'Problem Solving • Scientific Research • Anime, Manga & Light Novels',
     quote:
       "The more you understand this world, the more you destroy yourself. That's why fools are happy, and intelligent people live in loneliness.",
     projects: [
@@ -84,18 +87,24 @@ export const team: TeamMember[] = [
     name: 'Malak Abdelazem',
     studentId: '120260528',
     university: 'E-JUST · 1st Year FoE',
+    email: 'malak1729admissions@gmail.com',
+    linkedin: 'https://www.linkedin.com/in/malak-saad-1915b6322',
+    introduction:
+      'Scientific research: Experience in scientific and academic research across interdisciplinary topics, including a systematic review exploring the intersection of artificial intelligence and astronomy in healthcare applications, through IYRC; HUEtopia, a color-identification project developed to assist people with color vision deficiencies; and research on AI-based traffic management, focusing on intelligent traffic systems and ambulance prioritization.\n\nMathematics: Completed Stanford Pre-Collegiate Studies Online courses in Mathematics and Physics, including Number Theory, Linear Algebra, and Real Analysis.\n\nProgramming & computer science: Participated in Stanford Code in Place (CS106A), gaining experience in Python programming. Also attended a UC San Diego summer credit-bearing academic course and the Girls Who Code AI & Data Science program, with practical experience through programming projects.',
+    languages: ['Arabic', 'English', 'Japanese'],
+    interests: 'Mathematics • Chess • Scientific Research • Problem Solving',
   },
   {
     id: 'fares-elzouhiry',
     name: 'Fares Elzouhiry',
-    studentId: '120260526',
+    studentId: '120260516',
     university: 'E-JUST · 1st Year FoE',
     email: 'fares@faress.dev',
     github: 'https://github.com/FaresElzouhiry/',
     linkedin: 'https://www.linkedin.com/in/fareselzouhiry',
     introduction:
       "I build websites and web apps in Arabic and English. I'm an engineering student at E-JUST. Open to freelance projects: fares@faress.dev",
-    favoriteLanguage: ['Arabic', 'English'],
+    languages: ['Arabic', 'English'],
     projects: [
       {
         name: 'alliance.sa',
