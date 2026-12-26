@@ -210,6 +210,23 @@ export default function AboutPage() {
                 </div>
               )}
 
+              {selected.highlights?.map((group) => (
+                <section key={group.title} className="ref-highlight">
+                  <header>
+                    <b aria-hidden="true">{group.symbol}</b>
+                    <h3>{group.title}</h3>
+                  </header>
+                  <ul>
+                    {group.items.map((item) => (
+                      <li key={item.name}>
+                        <strong>{item.name}</strong>
+                        <span>{item.detail}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+
               {selectedProjects.length > 0 && (
                 <div className="ref-section">
                   <div className="ref-section-head">

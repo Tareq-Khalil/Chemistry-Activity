@@ -12,6 +12,7 @@ export interface TeamMember {
   university?: string
   role?: string
   introduction?: string
+  highlights?: { symbol: string; title: string; items: { name: string; detail: string }[] }[]
   photo?: string
   personality?: string
   email?: string
@@ -33,7 +34,7 @@ export const team: TeamMember[] = [
   {
     id: 'tareq-khalil',
     name: 'Tareq Khalil',
-    studentId: '120260526',
+    studentId: '10260526',
     university: 'E-JUST · 1st Year FoE',
     email: 'tareqkhalil1514@gmail.com',
     github: 'https://github.com/Tareq-Khalil',
@@ -90,7 +91,34 @@ export const team: TeamMember[] = [
     email: 'malak1729admissions@gmail.com',
     linkedin: 'https://www.linkedin.com/in/malak-saad-1915b6322',
     introduction:
-      'Scientific research: Experience in scientific and academic research across interdisciplinary topics, including a systematic review exploring the intersection of artificial intelligence and astronomy in healthcare applications, through IYRC; HUEtopia, a color-identification project developed to assist people with color vision deficiencies; and research on AI-based traffic management, focusing on intelligent traffic systems and ambulance prioritization.\n\nMathematics: Completed Stanford Pre-Collegiate Studies Online courses in Mathematics and Physics, including Number Theory, Linear Algebra, and Real Analysis.\n\nProgramming & computer science: Participated in Stanford Code in Place (CS106A), gaining experience in Python programming. Also attended a UC San Diego summer credit-bearing academic course and the Girls Who Code AI & Data Science program, with practical experience through programming projects.',
+      'Engineering student exploring where AI meets astronomy, healthcare, accessibility and traffic, with a foundation in mathematics and Python.',
+    highlights: [
+      {
+        symbol: 'Sr',
+        title: 'Scientific research',
+        items: [
+          { name: 'AI and astronomy in healthcare', detail: 'A systematic review of where the two fields meet in healthcare applications, through IYRC.' },
+          { name: 'HUEtopia', detail: 'A color-identification project to assist people with color vision deficiencies.' },
+          { name: 'AI-based traffic management', detail: 'Research on intelligent traffic systems and ambulance prioritization.' },
+        ],
+      },
+      {
+        symbol: 'Ma',
+        title: 'Mathematics',
+        items: [
+          { name: 'Stanford Pre-Collegiate Studies Online', detail: 'Courses in mathematics and physics, including Number Theory, Linear Algebra and Real Analysis.' },
+        ],
+      },
+      {
+        symbol: 'Cs',
+        title: 'Programming and computer science',
+        items: [
+          { name: 'Stanford Code in Place (CS106A)', detail: 'Gained experience in Python programming.' },
+          { name: 'UC San Diego', detail: 'Summer credit-bearing academic course.' },
+          { name: 'Girls Who Code', detail: 'AI and Data Science program, with practical experience through programming projects.' },
+        ],
+      },
+    ],
     languages: ['Arabic', 'English', 'Japanese'],
     interests: 'Mathematics • Chess • Scientific Research • Problem Solving',
   },

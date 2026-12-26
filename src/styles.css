@@ -4569,3 +4569,19 @@ a.feature-bento-card:hover {
     padding: 12px 14px;
   }
 }
+
+/* Profile highlights: element tile + bonded timeline */
+.ref-highlight { --tone: #5eead4; }
+.ref-highlight:nth-of-type(even) { --tone: #93c5fd; }
+.ref-highlight header { display: flex; align-items: center; gap: 14px; }
+.ref-highlight header b {
+  display: grid; place-items: center; width: 46px; height: 46px; flex: none;
+  border: 1.5px solid var(--tone); border-radius: 10px; color: var(--tone); font-size: 19px;
+  background: color-mix(in srgb, var(--tone) 12%, transparent);
+}
+.ref-highlight header h3 { margin: 0; font-size: 17px; color: #eef6ff; }
+.ref-highlight ul { list-style: none; margin: 0 0 0 22px; padding: 12px 0 0; border-left: 2px solid color-mix(in srgb, var(--tone) 35%, transparent); }
+.ref-highlight li { position: relative; padding: 0 0 14px 28px; }
+.ref-highlight li::before { content: ''; position: absolute; left: -6px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--tone); }
+.ref-highlight li strong { display: block; color: #eef6ff; font-size: 15px; }
+.ref-highlight li span { display: block; color: #adc1d4; font-size: 14px; line-height: 1.6; }
