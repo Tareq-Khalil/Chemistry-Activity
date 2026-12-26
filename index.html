@@ -3,16 +3,86 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
     <meta name="theme-color" content="#080D1B" />
-    <meta name="description" content="Hanno X is an interactive molecular science companion for exploring structures, adding custom compounds, and assembling molecules with hand, mouse, or touch." />
-    <meta property="og:title" content="Hanno X — Your Chemistry Companion" />
-    <meta property="og:description" content="Explore molecular structures, build custom compounds, and assemble molecules through an interactive scientific laboratory." />
-    <meta property="og:type" content="website" />
+
+    <!-- Primary SEO -->
+    <title>Hanno X — Interactive Chemistry Companion & AR Molecular Lab</title>
+    <meta name="application-name" content="Hanno X" />
+    <meta
+      name="description"
+      content="Hanno X is an interactive chemistry companion by E-JUST students. Explore 3D molecules, design custom compounds with hand tracking or mouse, calculate molar mass, and study chemistry with quizzes."
+    />
+    <meta
+      name="keywords"
+      content="Hanno X, chemistry companion, molecular laboratory, 3D molecules, hand tracking chemistry, AR chemistry lab, molar mass calculator, VSEPR geometry, hybridization, E-JUST, interactive chemistry, chemical bonding"
+    />
+    <meta name="author" content="Hanno X Team — E-JUST" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow" />
+    <meta name="bingbot" content="index, follow" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <!-- Icons & Search Result Logo (Google / Bing / Edge / iOS / Android) -->
+    <link rel="icon" href="/hannox.png" type="image/png" />
+    <link rel="shortcut icon" href="/hannox.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/hannox.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/atoma-icon-192.png" type="image/png" sizes="192x192" />
-    <link rel="apple-touch-icon" href="/atoma-icon-192.png" />
-    <title>Hanno X — Science, at your fingertips.</title>
+
+    <!-- Open Graph (Facebook, LinkedIn, WhatsApp, Discord, Bing/Edge previews) -->
+    <meta property="og:site_name" content="Hanno X" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ar_EG" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+    <meta property="og:title" content="Hanno X — Interactive Chemistry Companion & AR Molecular Lab" />
+    <meta
+      property="og:description"
+      content="Explore 3D molecular structures, design custom compounds using your camera and hands, calculate molar mass, and learn chemistry interactively."
+    />
+    <meta property="og:image" content="https://hanno-x.vercel.app/hannox.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="Hanno X logo" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Hanno X — Interactive Chemistry Companion" />
+    <meta
+      name="twitter:description"
+      content="Explore 3D molecules, build custom compounds with hand tracking, calculate molar mass, and master chemistry concepts."
+    />
+    <meta name="twitter:image" content="/hannox.png" />
+    <meta name="twitter:image:alt" content="Hanno X logo" />
+
+    <!-- Structured Data for Google & Bing/Edge Rich Results -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Hanno X",
+            "alternateName": "Hanno X Chemistry Companion",
+            "description": "An interactive chemistry companion for exploring 3D molecular structures, building custom compounds with AR hand tracking, calculating molar mass, and studying chemistry.",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Web Browser",
+            "inLanguage": ["en", "ar", "ja"],
+            "image": "/hannox.png",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "Organization",
+            "name": "Hanno X",
+            "logo": "/hannox.png",
+            "description": "Created by Faculty of Engineering students at Egypt-Japan University of Science and Technology (E-JUST)."
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

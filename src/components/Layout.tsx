@@ -41,7 +41,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <header className="site-header">
         <Link className="brand" to="/" aria-label="Hanno X home" onClick={() => setOpen(false)}>
           <span className="brand-mark">
-            <img src="/atoma-icon-192.png" alt="" aria-hidden="true" />
+            <img src="/hannox.png" alt="Hanno X logo" />
           </span>
           <span>
             <strong>Hanno X</strong>
@@ -95,7 +95,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <main key={location.pathname} className="page-main page-enter">{children}</main>
       <footer className="site-footer">
         <div className="footer-brand">
-          <img src="/atoma-icon-192.png" alt="" aria-hidden="true" />
+          <img src="/hannox.png" alt="Hanno X logo" />
           <span>Hanno X</span>
         </div>
         <p className="footer-signature">
