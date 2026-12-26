@@ -95,7 +95,7 @@ export const team: TeamMember[] = [
     email: 'malak1729admissions@gmail.com',
     linkedin: 'https://www.linkedin.com/in/malak-saad-1915b6322',
     introduction:
-      'Engineering student exploring where AI meets astronomy, healthcare, accessibility and traffic, with a foundation in mathematics and Python.',
+      'Engineering student with a strong interest in scientific research, mathematics, and problem-solving. Background in calculus, linear algebra, and real analysis. Interested in research opportunities and freelance projects.',
     highlights: [
       {
         symbol: 'Sr',
