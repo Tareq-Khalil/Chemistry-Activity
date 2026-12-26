@@ -1,12 +1,17 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   ArrowUpRight,
+  Atom,
+  BookOpen,
   Briefcase,
+  Camera,
   Code2,
   Cpu,
+  FlaskConical,
   Github,
   Globe2,
   Instagram,
@@ -14,12 +19,15 @@ import {
   Linkedin,
   Mail,
   Shield,
+  Sparkles,
   Twitter,
+  UserCheck,
   X,
 } from 'lucide-react'
 import { team, type TeamMember } from '../data/team'
 import { experiments } from '../data/experiments'
 import { molecules } from '../data/molecules'
+import { parseFormula } from '../lib/chemistryUtils'
 
 function cleanText(value?: string): string {
   return value?.trim() ?? ''
@@ -48,22 +56,20 @@ function truncateText(text: string, maxLength: number): string {
   return `${text.slice(0, maxLength).trimEnd()}…`
 }
 
-const techStack = [
-  'React 18',
-  'TypeScript',
-  'Three.js / R3F',
-  'MediaPipe Vision',
-  'Web Workers',
-  'Zustand',
-  'Framer Motion',
-  'i18next (EN / AR / JA)',
-  'Vitest',
-  'Supabase Ready',
+const showcaseExamples = [
+  { formula: 'H2O', name: 'Water', highlight: 'Bent · 104.5° · sp³', use: 'Assemble freely with your hands in AR Lab.' },
+  { formula: 'C6H6', name: 'Benzene', highlight: 'Planar ring · Delocalized π', use: 'Inspect aromatic bonding in 3D.' },
+  { formula: 'Ca(OH)2', name: 'Calcium Hydroxide', highlight: 'Ionic · Parentheses parsed', use: 'Auto-calculated molar mass & composition.' },
+  { formula: 'C6H12O6', name: 'Glucose', highlight: '24 atoms · Monosaccharide', use: 'Save personal exam notes & bookmarks.' },
 ]
 
 export default function AboutPage() {
   const { t } = useTranslation()
   const [selected, setSelected] = useState<TeamMember | null>(null)
+  const [exampleIdx, setExampleIdx] = useState(0)
+
+  const activeExample = showcaseExamples[exampleIdx]
+  const activeParsed = useMemo(() => parseFormula(activeExample.formula), [activeExample.formula])
 
   useEffect(() => {
     if (!selected) return
@@ -205,7 +211,14 @@ export default function AboutPage() {
 
               {selectedProjects.length > 0 && (
                 <div className="ref-section">
-                  <h3><Briefcase size={13} /> RECENT WORK</h3>
+                  <div className="ref-section-head">
+                    <h3><Briefcase size={13} /> RECENT WORK</h3>
+                    {selectedGithub && (
+                      <a href={selectedGithub} target="_blank" rel="noreferrer" className="ref-more-github">
+                        <Github size={13} /> More work on GitHub <ArrowUpRight size={12} />
+                      </a>
+                    )}
+                  </div>
                   <div className="ref-projects-grid">
                     {selectedProjects.map((project) =>
                       project.url ? (
@@ -221,6 +234,7 @@ export default function AboutPage() {
                             <ArrowUpRight size={13} />
                           </div>
                           <p>{project.description}</p>
+                          {project.note && <small className="project-note">{project.note}</small>}
                         </a>
                       ) : (
                         <div key={project.name} className="ref-project-card">
@@ -228,10 +242,29 @@ export default function AboutPage() {
                             <strong>{project.name}</strong>
                           </div>
                           <p>{project.description}</p>
+                          {project.note && <small className="project-note">{project.note}</small>}
                         </div>
                       ),
                     )}
                   </div>
+
+                  {selectedGithub && (
+                    <a
+                      href={selectedGithub}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="ref-github-banner"
+                    >
+                      <div>
+                        <Github size={18} />
+                        <span>
+                          <strong>For more work, open GitHub</strong>
+                          <small>{selectedGithub.replace(/^https?:\/\//, '').replace(/\/$/, '')}</small>
+                        </span>
+                      </div>
+                      <ArrowUpRight size={16} />
+                    </a>
+                  )}
                 </div>
               )}
 
@@ -318,21 +351,121 @@ export default function AboutPage() {
         </motion.article>
         <motion.article initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.45, delay: 0.16 }}>
           <span>03</span>
-          <h2>{t('about.techTitle')}</h2>
-          <p>{t('about.techDesc')}</p>
+          <h2>Your Companion</h2>
+          <p>Hanno X brings together an AR molecular lab, custom 3D & camera compound designer, structured chemistry lessons, and personal study accounts.</p>
         </motion.article>
       </section>
 
-      {/* Architecture / Tech Stack */}
-      <section className="about-stack-section">
+      {/* Creative Interactive Showcase — What Hanno X Does */}
+      <section className="about-showcase-section" aria-label="What Hanno X does">
         <div className="section-heading">
-          <h2>Powered by modern web engineering</h2>
-          <span>Architecture</span>
+          <h2>What Hanno X does — in action</h2>
+          <span>Interactive overview</span>
         </div>
-        <div className="stack-pill-row">
-          {techStack.map((item) => (
-            <span key={item} className="stack-pill">{item}</span>
-          ))}
+
+        <div className="about-feature-bento">
+          <Link to="/laboratory" className="feature-bento-card span-2">
+            <div className="feature-bento-icon"><Camera size={20} /></div>
+            <div>
+              <span className="bento-tag">AR HAND TRACKING</span>
+              <h3>Build molecules with your bare hands</h3>
+              <p>Pinch atoms in front of your webcam to grab, position, and bond compatible elements — or use mouse & touch anytime. All camera processing runs locally on your device.</p>
+            </div>
+            <div className="bento-example-flow">
+              <span>Show Hand</span>
+              <i>→</i>
+              <span>Pinch Atom</span>
+              <i>→</i>
+              <span>Bond & Unlock Dossier</span>
+            </div>
+          </Link>
+
+          <Link to="/molecules" className="feature-bento-card">
+            <div className="feature-bento-icon"><Sparkles size={20} /></div>
+            <div>
+              <span className="bento-tag">CUSTOM STUDIO</span>
+              <h3>Add your own compounds</h3>
+              <p>Type any formula for auto-generated 3D geometry, fine-tune atoms & bonds manually, or design molecular shapes live using your camera and hand.</p>
+            </div>
+          </Link>
+
+          <Link to="/learn" className="feature-bento-card">
+            <div className="feature-bento-icon"><BookOpen size={20} /></div>
+            <div>
+              <span className="bento-tag">DEEP KNOWLEDGE</span>
+              <h3>Modern Learn Hub</h3>
+              <p>Master atomic structure, periodic trends, VSEPR geometry, hybridization, organic functional groups, stoichiometry, and acids & bases with quick self-checks.</p>
+            </div>
+          </Link>
+
+          <Link to="/profile" className="feature-bento-card">
+            <div className="feature-bento-icon"><UserCheck size={20} /></div>
+            <div>
+              <span className="bento-tag">PERSONAL ACCOUNT</span>
+              <h3>Save notes, bookmarks & backups</h3>
+              <p>Keep your custom compounds, saved structures, revision notes, and progress organized under your personal Hanno X account with JSON export/import.</p>
+            </div>
+          </Link>
+
+          <div className="feature-bento-card live-demo-card span-2">
+            <div className="live-demo-top">
+              <div>
+                <span className="bento-tag"><Atom size={12} /> LIVE FORMULA ENGINE</span>
+                <h3>Try a live chemistry breakdown</h3>
+              </div>
+              <div className="live-demo-pills">
+                {showcaseExamples.map((ex, idx) => (
+                  <button
+                    type="button"
+                    key={ex.formula}
+                    className={exampleIdx === idx ? 'active' : ''}
+                    onClick={() => setExampleIdx(idx)}
+                  >
+                    {ex.formula}
+                  </button>
+                ))}
+              </div>
+            </div>
+            {activeParsed.valid && (
+              <div className="live-demo-body">
+                <div className="live-demo-metrics">
+                  <div>
+                    <small>Compound</small>
+                    <strong>{activeExample.name} ({activeParsed.formatted})</strong>
+                  </div>
+                  <div>
+                    <small>Molar Mass</small>
+                    <strong>{activeParsed.molarMass.toFixed(3)} g/mol</strong>
+                  </div>
+                  <div>
+                    <small>Structure</small>
+                    <strong>{activeExample.highlight}</strong>
+                  </div>
+                  <div>
+                    <small>Bond Character</small>
+                    <strong>{activeParsed.estimatedPolarity}</strong>
+                  </div>
+                </div>
+                <div className="mass-bar">
+                  {activeParsed.breakdown.map((b) => (
+                    <i key={b.symbol} style={{ width: `${b.percent}%`, background: b.color }} />
+                  ))}
+                </div>
+                <div className="live-demo-footer">
+                  <div className="mass-legend">
+                    {activeParsed.breakdown.map((b) => (
+                      <small key={b.symbol}>
+                        <i style={{ background: b.color }} /> {b.name}: {b.percent.toFixed(1)}%
+                      </small>
+                    ))}
+                  </div>
+                  <Link to="/explore" className="inline-action-link">
+                    <FlaskConical size={13} /> Open full calculator <ArrowUpRight size={13} />
+                  </Link>
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       </section>
 

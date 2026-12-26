@@ -37,9 +37,37 @@ export default {
 
     const apiKey = Deno.env.get("RESEND_API_KEY");
     const destination = Deno.env.get("CONTACT_TO");
+    const extraRecipientsEnv = Deno.env.get("CONTACT_RECIPIENTS") ?? "";
     const sender = Deno.env.get("CONTACT_FROM");
-    if (!apiKey || !destination || !sender) {
+    if (!apiKey || (!destination && !extraRecipientsEnv) || !sender) {
       return jsonResponse(request, { error: "Email delivery is not configured on the server." }, 503);
+    }
+
+    // Build allowlisted recipient pool from CONTACT_TO + comma-separated CONTACT_RECIPIENTS
+    // Defaults also include the Hanno X team emails ready for multi-recipient sending.
+    const configuredPool = [
+      ...(destination ? destination.split(",") : []),
+      ...extraRecipientsEnv.split(","),
+      "tareqkhalil1514@gmail.com",
+      "fares@faress.dev",
+    ]
+      .map((e) => e.trim().toLowerCase())
+      .filter((e) => validEmail(e));
+    const allowedSet = new Set(configuredPool);
+
+    const requested = Array.isArray(body.recipients)
+      ? body.recipients
+          .filter((item): item is string => typeof item === "string")
+          .map((item) => item.trim().toLowerCase())
+          .filter((item) => allowedSet.has(item))
+      : [];
+
+    const toList = requested.length > 0
+      ? Array.from(new Set(requested))
+      : Array.from(allowedSet);
+
+    if (toList.length === 0) {
+      return jsonResponse(request, { error: "No valid recipients configured." }, 400);
     }
 
     const fingerprint = await clientFingerprint(request);
@@ -67,10 +95,10 @@ export default {
         signal: AbortSignal.timeout(10000),
         body: JSON.stringify({
           from: sender,
-          to: [destination],
+          to: toList,
           reply_to: email,
-          subject: `ATOMA contact: ${subject}`,
-          text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
+          subject: `Hanno X contact: ${subject}`,
+          text: `Name: ${name}\nEmail: ${email}\nRecipients: ${toList.join(", ")}\n\n${message}`,
         }),
       });
     } catch (error) {

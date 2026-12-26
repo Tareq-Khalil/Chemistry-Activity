@@ -2,6 +2,7 @@ export interface TeamProject {
   name: string
   description: string
   url?: string
+  note?: string
 }
 
 export interface TeamMember {
@@ -26,6 +27,7 @@ export interface TeamMember {
   projects?: TeamProject[]
 }
 
+// Order: 1. Tareq Khalil → 2. Yasmin Yasser → 3. Malak Abdelazem → 4. Fares Elzouhiry
 export const team: TeamMember[] = [
   {
     id: 'tareq-khalil',
@@ -42,6 +44,46 @@ export const team: TeamMember[] = [
     favoriteLanguage: ['Japanese', 'JavaScript', 'Python', 'TypeScript', 'Markdown'],
     quote:
       "The more you understand this world, the more you destroy yourself. That's why fools are happy, and intelligent people live in loneliness.",
+    projects: [
+      {
+        name: 'Otomo Platform',
+        description: 'A student platform for academic management, organization, and productivity.',
+        url: 'https://ejust-otomo.vercel.app/',
+      },
+      {
+        name: 'LunaSlip',
+        description: 'An interactive tool for exploring lunar landing opportunities and mission conditions, developed for NASA Space Apps 2026.',
+        url: 'https://lunaslip.vercel.app/',
+      },
+      {
+        name: 'MOYA — Water Conservation Platform',
+        description: 'A platform promoting water awareness, conservation, and community engagement in Egypt.',
+        url: 'https://moyaeg.org/',
+      },
+      {
+        name: 'OVAC — October Visual Arts Club Platform',
+        description: 'A digital platform supporting creative expression, animation, and student artwork.',
+        note: 'Originally octvisualartsclub.org',
+        url: 'https://ovac-demo.vercel.app/',
+      },
+      {
+        name: 'Kaze AI Hub',
+        description: 'A centralized platform for discovering and exploring AI-powered tools.',
+        url: 'https://kaze-ai-hub.vercel.app/',
+      },
+    ],
+  },
+  {
+    id: 'yasmin-yasser',
+    name: 'Yasmin Yasser',
+    studentId: '120260535',
+    university: 'E-JUST · 1st Year FoE',
+  },
+  {
+    id: 'malak-abdelazem',
+    name: 'Malak Abdelazem',
+    studentId: '120260528',
+    university: 'E-JUST · 1st Year FoE',
   },
   {
     id: 'fares-elzouhiry',
@@ -74,17 +116,5 @@ export const team: TeamMember[] = [
         url: 'https://faress.dev',
       },
     ],
-  },
-  {
-    id: 'yasmin-yasser',
-    name: 'Yasmin Yasser',
-    studentId: '120260535',
-    university: 'E-JUST · 1st Year FoE',
-  },
-  {
-    id: 'malak-abdelazem',
-    name: 'Malak Abdelazem',
-    studentId: '120260528',
-    university: 'E-JUST · 1st Year FoE',
   },
 ]

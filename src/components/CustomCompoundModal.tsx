@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   Atom,
+  Camera,
   Link2,
   Plus,
   RotateCcw,
@@ -25,6 +26,7 @@ import {
   slugifyCompoundId,
 } from '../lib/chemistryUtils'
 import { MoleculeCanvas3D, type MoleculeCanvas3DHandle } from './MoleculeCanvas3D'
+import { CameraCompoundDesigner } from './CameraCompoundDesigner'
 
 interface CustomCompoundModalProps {
   open: boolean
@@ -35,7 +37,7 @@ interface CustomCompoundModalProps {
 
 export function CustomCompoundModal({ open, editing, onClose, onSave }: CustomCompoundModalProps) {
   const viewerRef = useRef<MoleculeCanvas3DHandle>(null)
-  const [tab, setTab] = useState<'details' | 'editor'>('details')
+  const [tab, setTab] = useState<'details' | 'editor' | 'camera'>('details')
   const [name, setName] = useState('')
   const [formula, setFormula] = useState('')
   const [category, setCategory] = useState<'simple' | 'organic' | 'inorganic'>('organic')
@@ -309,7 +311,7 @@ export function CustomCompoundModal({ open, editing, onClose, onSave }: CustomCo
                 ref={viewerRef}
                 structure={activeStructure}
                 autoRotate={autoRotate}
-                highlightIndex={tab === 'editor' ? selectedAtomIdx : null}
+                highlightIndex={tab === 'editor' || tab === 'camera' ? selectedAtomIdx : null}
               />
               {parsed.valid && (
                 <div className="custom-viewer-stats">
@@ -327,7 +329,7 @@ export function CustomCompoundModal({ open, editing, onClose, onSave }: CustomCo
                 <h2>{editing ? editing.name : 'Add your own compound'}</h2>
               </div>
 
-              <div className="custom-tab-bar" role="tablist">
+              <div className="custom-tab-bar three" role="tablist">
                 <button
                   type="button"
                   role="tab"
@@ -335,7 +337,7 @@ export function CustomCompoundModal({ open, editing, onClose, onSave }: CustomCo
                   className={tab === 'details' ? 'active' : ''}
                   onClick={() => setTab('details')}
                 >
-                  <Wand2 size={14} /> Quick Form & Auto 3D
+                  <Wand2 size={14} /> Quick Form
                 </button>
                 <button
                   type="button"
@@ -349,11 +351,37 @@ export function CustomCompoundModal({ open, editing, onClose, onSave }: CustomCo
                     setTab('editor')
                   }}
                 >
-                  <Atom size={14} /> Customize 3D Atoms & Bonds
+                  <Atom size={14} /> 3D Editor
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={tab === 'camera'}
+                  className={tab === 'camera' ? 'active' : ''}
+                  onClick={() => {
+                    if (!useCustomStructure && parsed.valid) {
+                      setCustomStructure(generateAutoStructure(formula))
+                    }
+                    setUseCustomStructure(true)
+                    setTab('camera')
+                  }}
+                >
+                  <Camera size={14} /> Camera / Hand
                 </button>
               </div>
 
-              {tab === 'details' ? (
+              {tab === 'camera' ? (
+                <div className="custom-form-scroll">
+                  <CameraCompoundDesigner
+                    structure={customStructure}
+                    onChange={(next) => {
+                      setUseCustomStructure(true)
+                      setCustomStructure(next)
+                    }}
+                    onSelectAtom={setSelectedAtomIdx}
+                  />
+                </div>
+              ) : tab === 'details' ? (
                 <div className="custom-form-scroll">
                   <div className="custom-field-grid">
                     <label>
